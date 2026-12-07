@@ -233,6 +233,22 @@ Channels outside the DM-32UV's bands are written as given. In the PNW set, the
 analog channel `FM 223.5` and the repeater `Tacoma/Baldi 2` are 220 MHz, which
 the DM-32UV doesn't have; delete them in the editor.
 
+On the radio, the channel knob steps through channels, so on a repeater it
+moves between the TS1 and TS2 channels, not between talkgroups. Two
+RadioFoundry settings make the per-timeslot channels easier to use:
+
+- **Talkgroups on Up and Down.** Set **Settings > Keys > Up/Down on Home** to
+  **Talk target**. **Up** and **Down** then step through the channel's
+  talkgroups, and the knob still changes channel. To make a talkgroup the
+  channel's default, pick it in the talk target picker (the **Talk target**
+  side key) and hold **OK**.
+- **Both timeslots at once.** A short press of **Monitor** on a DMR channel
+  turns on digital monitor, which plays calls on either timeslot and any
+  talkgroup, one call at a time. **PTT** still sends on the channel's own
+  timeslot, so to answer a call on the other one, turn the knob to the
+  repeater's other channel. **Settings > Monitor by default** turns digital
+  monitor on whenever you select a DMR channel.
+
 ### Adding a CPS format
 
 A format is not a list in the code — it is a file. Every
