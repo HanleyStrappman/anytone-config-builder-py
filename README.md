@@ -214,6 +214,11 @@ built from the analog, digital-repeaters and talkgroups files:
 - Repeaters carrying the same talkgroups on a timeslot share a group list.
 - The contacts are the talkgroups some channel uses.
 
+Checked against: the RadioFoundry Codeplug Editor as of 2026-12-07, importing
+qdmr 0.15.1 and writing it to a DM-32UV running RadioFoundry firmware. Built from the PNW
+files of 2026-11-07, the codeplug worked on the air through West Tiger Mtn 2 UHF
+and the MM/RexX hotspot, on the Parrot talkgroup.
+
 Some things are left for the editor:
 
 - **Digital-others and airband are not used.** `--digital-others-csv` is not
