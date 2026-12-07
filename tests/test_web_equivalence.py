@@ -83,7 +83,7 @@ acb_web.ZIP_PATH = os.path.join(work, "codeplug.zip")
 
 
 def web(options, inputs=None, sources=None):
-    """Run the builder the way the page does, and unpack the zip it produced.
+    """Run the builder the way the page does, and unpack the download it produced.
 
     Returns the parsed result plus {filename: bytes} for whatever came back.
     """
@@ -95,9 +95,12 @@ def web(options, inputs=None, sources=None):
     result = json.loads(acb_web.build(json.dumps(dict(DEFAULTS, **options))))
 
     files = {}
-    if result["ok"]:
+    if result["ok"] and result["download_path"] == acb_web.ZIP_PATH:
         with zipfile.ZipFile(acb_web.ZIP_PATH) as archive:
             files = {name: archive.read(name) for name in archive.namelist()}
+    elif result["ok"]:
+        with open(result["download_path"], "rb") as handle:
+            files = {result["download_name"]: handle.read()}
     return result, files
 
 
@@ -152,9 +155,9 @@ def compare(result, web_files, done, cli_files):
     # loses -- a renamed output otherwise reads only as the old name missing.
     for name in sorted(set(web_files) | set(cli_files)):
         if name not in web_files:
-            problems.append(f"{name}: missing from the zip")
+            problems.append(f"{name}: missing from the download")
         elif name not in cli_files:
-            problems.append(f"{name}: in the zip but not written by the command line")
+            problems.append(f"{name}: in the download but not written by the command line")
         elif web_files[name] != cli_files[name]:
             problems.append(f"{name}: contents differ")
 
@@ -261,8 +264,8 @@ def reports_failure_like_the_command_line():
     # Nothing to download, and nothing half-written to download it from: the
     # command line leaves its partial channel file on disk, the website does not
     # offer one.
-    if result.get("zip_path") or web_files:
-        problems.append("a failed build still offered a zip")
+    if result.get("download_path") or web_files:
+        problems.append("a failed build still offered a download")
     return problems
 
 
@@ -394,7 +397,7 @@ def broken_format_file_leaves_the_menu_standing():
         problems.append("a format file with an unknown key was accepted")
     if not report.get("error"):
         problems.append("nothing said what was wrong with it")
-    if {f["name"] for f in report["formats"]} != {"0", "1", "2", "3", "4"}:
+    if {f["name"] for f in report["formats"]} != {"0", "1", "2", "3", "4", "qdmr"}:
         problems.append("the shipped formats stopped being offered")
 
     left = sorted(os.listdir(acb_web.CONFIG_DIRECTORY))
@@ -409,6 +412,22 @@ def broken_format_file_leaves_the_menu_standing():
                         + (result.get("stderr") or result.get("crash") or "").strip())
 
     clear_added_formats()
+    return problems
+
+
+def qdmr_upload_is_refused():
+    clear_added_formats()
+    report = added_format("qdmr")
+
+    problems = []
+    if report["ok"]:
+        problems.append("a format named qdmr was accepted")
+    if "qdmr" not in report.get("error", ""):
+        problems.append("the refusal didn't name the clash")
+    if {f["name"] for f in report["formats"]} != {"0", "1", "2", "3", "4", "qdmr"}:
+        problems.append("the shipped formats stopped being offered")
+    if os.listdir(acb_web.CONFIG_DIRECTORY):
+        problems.append("the refused file was left in the config directory")
     return problems
 
 
@@ -536,6 +555,9 @@ CASES = [
     ("format-2", lambda: matches_command_line({"cps_format": "2"})),
     ("format-3", lambda: matches_command_line({"cps_format": "3"})),
     ("format-4", lambda: matches_command_line({"cps_format": "4"})),
+    ("format-qdmr", lambda: matches_command_line({"cps_format": "qdmr"})),
+    ("qdmr-without-digital-others", lambda: matches_command_line(
+        {"cps_format": "qdmr"}, inputs=[r for r in REAL_INPUTS if r != "digital_others"])),
     # Airband is the optional fifth input, and only format 3 reads the result --
     # the others still write the pair, with a warning that has to carry across.
     ("no-airband", lambda: matches_command_line(
@@ -565,6 +587,7 @@ CASES = [
     ("added-format-survives-build", added_format_survives_a_build),
     ("broken-format-file", broken_format_file_leaves_the_menu_standing),
     ("broken-upload-keeps-good-one", broken_upload_keeps_the_good_one),
+    ("qdmr-upload-refused", qdmr_upload_is_refused),
     ("latin1-format-file", latin1_format_file_is_normalised),
     ("builds-without-config-dir", builds_without_a_config_directory),
 ]

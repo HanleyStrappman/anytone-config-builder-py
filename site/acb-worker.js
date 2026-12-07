@@ -141,8 +141,8 @@ function runBuild(message) {
     if (result.ok) {
         // slice() to get a buffer sized to just this file, which can then be
         // handed to the page rather than copied.
-        result.zip = pyodide.FS.readFile(result.zip_path).slice().buffer;
-        transfer = [result.zip];
+        result.download = pyodide.FS.readFile(result.download_path).slice().buffer;
+        transfer = [result.download];
     }
 
     post("result", { result: result }, transfer);

@@ -178,6 +178,19 @@ DEFAULTS_SUFFIX = ".csv"
 FORMAT_PREFIX = "format-"
 FORMAT_SUFFIX = ".csv"
 
+# The qdmr codeplug: one qdmr extensible-YAML file for the RadioFoundry editor.
+QDMR_FORMAT = "qdmr"
+QDMR_FILE = "codeplug.yaml"
+QDMR_VERSION = "0.15.1"
+QDMR_POWER = {"Low": "Low", "Mid": "Mid", "High": "High", "Turbo": "Max"}
+QDMR_BANDWIDTH = {"25K": "Wide", "12.5K": "Narrow"}
+QDMR_SLOTS = ("1", "2")
+
+# RadioFoundry's limits on a DM-32UV.
+RF_LIMITS = {"channels": 1024, "contacts": 1024, "zones": 68, "group lists": 76}
+RF_MAX_ZONE_CHANNELS = 80
+RF_MAX_GROUP_LIST_TALKGROUPS = 32
+
 
 ################################################################################
 ##########   WORKING OUT A FORMAT'S COLUMNS FROM ITS HEADER NAMES
@@ -333,6 +346,19 @@ class CpsFormat:
         if self.freq_decimals is None:
             return value
         return f"{float(value):.{self.freq_decimals}f}"
+
+
+class QdmrFormat:
+    """The built-in qdmr codeplug, listed beside the CPS formats."""
+
+    name = QDMR_FORMAT
+    label = "qdmr codeplug (RadioFoundry editor, DM-32UV)"
+    tested = True
+    airband = False
+    defaults_path = ""
+
+    def freq(self, value):
+        return value.strip()
 
 
 ################################################################################
@@ -553,7 +579,16 @@ def load_formats(config_directory=None):
         for name in format_names_in(directory):
             where[name] = directory
 
-    return {name: load_format(name, where[name]) for name in sorted(where)}
+    if QDMR_FORMAT in where:
+        raise ConfigError(
+            f"'{DEFAULTS_PREFIX}{QDMR_FORMAT}{DEFAULTS_SUFFIX}' in "
+            f"'{where[QDMR_FORMAT]}' clashes with the built-in qdmr codeplug, "
+            f"which --cps-format={QDMR_FORMAT} already names. Rename the file to "
+            f"give the format another name.\n")
+
+    found = {name: load_format(name, where[name]) for name in sorted(where)}
+    found[QDMR_FORMAT] = QdmrFormat()
+    return found
 
 
 class ConfigError(Exception):
@@ -1514,6 +1549,269 @@ class ConfigBuilder:
 
 
 ################################################################################
+##########   THE QDMR CODEPLUG
+################################################################################
+
+class QdmrBuilder(ConfigBuilder):
+    """Builds one qdmr codeplug from the analog, repeater and talkgroup inputs.
+
+    Each repeater makes one DMR channel per timeslot, listening to a group list
+    of that slot's talkgroups.  Digital-others and airband are not used.
+    """
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.qdmr_zones = {}     # zone name -> [(sort key, channel)]
+        self.repeater_slots = {}  # (row, slot) -> repeater channel being gathered
+
+    def run(self, analog_filename, digital_others_filename, digital_repeaters_filename,
+            talkgroups_filename, output_directory,
+            airband_filename=None):
+        self.read_talkgroups(talkgroups_filename)
+        self.process_dmr_repeater_file(None, digital_repeaters_filename)
+        self.process_analog_file(None, analog_filename)
+
+        for name, filename in (("digital-others", digital_others_filename),
+                               ("airband", airband_filename)):
+            if filename is not None:
+                warning(f"The qdmr codeplug doesn't use the {name} file, so "
+                        f"'{filename}' has been ignored.")
+
+        text = self.codeplug_yaml()
+        path = f"{output_directory}/{QDMR_FILE}"
+        try:
+            fh = open(path, "w", newline="", encoding="utf-8")
+        except OSError as exc:
+            raise ConfigError(f"Couldn't open file '{path}': {exc.strerror}\n")
+        with fh:
+            fh.write(text)
+
+    def dmr_repeater_csv_matrix_extractor(self, chan_config, contact, value):
+        ctx = self._file_and_line()
+
+        timeslot, call_type = handle_repeater_value(value)
+        timeslot = validate_timeslot(timeslot, ctx)
+        if timeslot == VAL_NO_TIME_SLOT:
+            return False, chan_config
+
+        contact, _nick = handle_nickname_values(contact)
+        chan_config[CHAN_CONTACT] = validate_contact(contact, ctx)
+        chan_config[CHAN_TIME_SLOT] = timeslot
+        chan_config[CHAN_CALL_TYPE] = validate_call_type(call_type, ctx)
+        return True, chan_config
+
+    def add_channel(self, out, chan_config, zone_name, scanlist_name, zone_order_index):
+        self.zone_order[zone_name] = zone_order_index
+
+        if chan_config[CHAN_MODE] == VAL_ANALOG:
+            channel = self.fm_channel(chan_config)
+            self.qdmr_zones.setdefault(zone_name, []).append(
+                (self.channel_order_name(chan_config).lower(), channel))
+            return
+
+        self.build_talkgroup_config(chan_config, zone_name)
+
+        slot = chan_config[CHAN_TIME_SLOT]
+        key = (zone_order_index, slot)
+        channel = self.repeater_slots.get(key)
+        if channel is None:
+            channel = {
+                "type": "dmr",
+                "name": self.repeater_channel_name(chan_config, zone_name, slot),
+                "rxFrequency": chan_config[CHAN_RX_FREQ],
+                "txFrequency": chan_config[CHAN_TX_FREQ],
+                "power": QDMR_POWER[chan_config[CHAN_POWER]],
+                "admit": ("Always" if chan_config[CHAN_TX_PERMIT] == VAL_TX_PERMIT_ALWAYS
+                          else "ColorCode"),
+                "colorCode": chan_config[CHAN_COLOR_CODE],
+                "timeSlot": f"TS{slot}",
+                "talkgroups": [],
+            }
+            self.repeater_slots[key] = channel
+            self.qdmr_zones.setdefault(zone_name, []).append(
+                (f"{zone_order_index:04d}{QDMR_SLOTS.index(slot)}", channel))
+
+        if (chan_config[CHAN_CALL_TYPE] == VAL_CALL_TYPE_GROUP
+                and chan_config[CHAN_CONTACT] not in channel["talkgroups"]):
+            channel["talkgroups"].append(chan_config[CHAN_CONTACT])
+
+    def fm_channel(self, chan_config):
+        return {
+            "type": "fm",
+            "name": chan_config[CHAN_NAME],
+            "rxFrequency": chan_config[CHAN_RX_FREQ],
+            "txFrequency": chan_config[CHAN_TX_FREQ],
+            "power": QDMR_POWER[chan_config[CHAN_POWER]],
+            "rxOnly": chan_config[CHAN_TX_PROHIBIT] == "On",
+            "rxTone": qdmr_tone(chan_config[CHAN_CTCSS_DEC], self._file_and_line()),
+            "txTone": qdmr_tone(chan_config[CHAN_CTCSS_ENC], self._file_and_line()),
+            "bandwidth": QDMR_BANDWIDTH[chan_config[CHAN_BANDWIDTH]],
+        }
+
+    def repeater_channel_name(self, chan_config, zone_name, slot):
+        nick = chan_config[ACB_ZONE_NICKNAME]
+        text = zone_name if self.nickname_mode == "off" or not nick else nick
+        text = text[:LENGTH_CHAN_NAME - len(" TS1")]
+        if self.nickname_mode in ("suffix", "suffix-forced"):
+            return f"TS{slot} {text}"
+        return f"{text} TS{slot}"
+
+    def codeplug_yaml(self):
+        zones = []
+        channels = []
+        for zone_name in sorted(self.qdmr_zones, key=cmp_to_key(self.zone_sort)):
+            members = []
+            for _key, channel in sorted(self.qdmr_zones[zone_name], key=lambda m: m[0]):
+                if channel["type"] == "dmr":
+                    channel["talkgroups"].sort(key=lambda tg: self.talkgroup_order[tg])
+                    if not channel["talkgroups"]:
+                        continue
+                channel["id"] = f"ch{len(channels) + 1}"
+                channels.append(channel)
+                members.append(channel["id"])
+            if members:
+                zones.append((zone_name, members))
+
+        contacts = sorted(self.talkgroup_config, key=lambda tg: self.talkgroup_order[tg])
+        contact_ids = {tg: f"tg{n}" for n, tg in enumerate(contacts, start=1)}
+
+        group_lists = {}
+        for channel in channels:
+            if channel["type"] == "dmr":
+                lineup = tuple(channel["talkgroups"])
+                if lineup not in group_lists:
+                    group_lists[lineup] = (f"gl{len(group_lists) + 1}", channel["name"])
+                channel["groupList"] = group_lists[lineup][0]
+                channel["contact"] = contact_ids[lineup[0]]
+
+        self.warn_over_limits(channels, contacts, zones, group_lists)
+
+        lines = [f"version: {QDMR_VERSION}", "contacts:"]
+        for tg in contacts:
+            call = ("PrivateCall" if self.talkgroup_config[tg] == VAL_CALL_TYPE_PRIVATE
+                    else "GroupCall")
+            lines.append(f"  - dmr: {{id: {contact_ids[tg]}, name: {yaml_scalar(tg)}, "
+                         f"type: {call}, number: {yaml_number(self.talkgroup_mapping[tg])}}}")
+
+        lines.append("groupLists:")
+        for lineup, (list_id, name) in group_lists.items():
+            members = ", ".join(contact_ids[tg] for tg in lineup)
+            lines.append(f"  - {{id: {list_id}, name: {yaml_scalar(name)}, "
+                         f"contacts: [{members}]}}")
+
+        lines.append("channels:")
+        for channel in channels:
+            lines.extend(qdmr_channel_lines(channel))
+
+        lines.append("zones:")
+        for n, (zone_name, members) in enumerate(zones, start=1):
+            lines.append(f"  - id: zone{n}")
+            lines.append(f"    name: {yaml_scalar(zone_name)}")
+            lines.append(f"    A: [{', '.join(members)}]")
+
+        return "\n".join(empty_lists(lines)) + "\n"
+
+    def warn_over_limits(self, channels, contacts, zones, group_lists):
+        counts = {"channels": len(channels), "contacts": len(contacts),
+                  "zones": len(zones), "group lists": len(group_lists)}
+        for what, count in counts.items():
+            if count > RF_LIMITS[what]:
+                warning(f"The qdmr codeplug has {count} {what}, but RadioFoundry holds "
+                        f"{RF_LIMITS[what]}. Delete {count - RF_LIMITS[what]} in the "
+                        f"RadioFoundry editor before writing to the radio.")
+
+        for zone_name, members in zones:
+            if len(members) > RF_MAX_ZONE_CHANNELS:
+                warning(f"Zone '{zone_name}' has {len(members)} channels, but "
+                        f"RadioFoundry holds {RF_MAX_ZONE_CHANNELS} in a zone.")
+
+        for lineup, (_list_id, name) in group_lists.items():
+            if len(lineup) > RF_MAX_GROUP_LIST_TALKGROUPS:
+                warning(f"Group list '{name}' has {len(lineup)} talkgroups, but "
+                        f"RadioFoundry holds {RF_MAX_GROUP_LIST_TALKGROUPS} in a "
+                        f"group list.")
+
+
+def qdmr_channel_lines(channel):
+    """One channel as qdmr writes it: a one-key map of its type."""
+    lines = [f"  - {channel['type']}:",
+             f"      id: {channel['id']}",
+             f"      name: {yaml_scalar(channel['name'])}",
+             f"      rxFrequency: {yaml_scalar(channel['rxFrequency'] + ' MHz')}",
+             f"      txFrequency: {yaml_scalar(channel['txFrequency'] + ' MHz')}"]
+
+    if channel["type"] == "fm":
+        lines.append(f"      rxOnly: {'true' if channel['rxOnly'] else 'false'}")
+        for key in ("rxTone", "txTone"):
+            if channel[key] is not None:
+                lines.append(f"      {key}: {channel[key]}")
+        lines.append(f"      bandwidth: {channel['bandwidth']}")
+    else:
+        lines.extend(["      rxOnly: false",
+                      f"      admit: {channel['admit']}",
+                      f"      colorCode: {yaml_number(channel['colorCode'])}",
+                      f"      timeSlot: {channel['timeSlot']}",
+                      f"      groupList: {channel['groupList']}",
+                      f"      contact: {channel['contact']}"])
+
+    lines.append(f"      power: {channel['power']}")
+    return lines
+
+
+def empty_lists(lines):
+    """Write a section with no entries as an empty flow list."""
+    out = []
+    for n, line in enumerate(lines):
+        next_line = lines[n + 1] if n + 1 < len(lines) else ""
+        if line.endswith(":") and not line.startswith(" ") and not next_line.startswith(" "):
+            line += " []"
+        out.append(line)
+    return out
+
+
+_DCS_RE = re.compile(r"D(\d+)([NI]?)\Z", re.IGNORECASE)
+
+
+def qdmr_tone(tone, ctx):
+    """An input CTCSS/DCS value as a qdmr tone map, or None for no tone."""
+    if tone == "Off":
+        return None
+    match = _DCS_RE.match(tone.strip())
+    if match:
+        code = int(match.group(1))
+        return f"{{dcs: {-code if match.group(2).upper() == 'I' else code}}}"
+    if looks_like_number(tone):
+        return f"{{ctcss: {float(tone):.1f} Hz}}"
+    raise ConfigError(f"Can't write the tone '{tone}' into a qdmr codeplug." + ctx)
+
+
+_YAML_SPECIAL_FIRST = set("-?:,[]{}#&*!|>'\"%@`")
+_YAML_UNSAFE = re.compile(r"[:#,\[\]{}\x00-\x1f\x7f-\x9f  ]")
+_YAML_ESCAPE = re.compile(r"[\\\"\x00-\x1f\x7f-\x9f  ]")
+_YAML_WORDS = {"", "~", "null", "true", "false", "yes", "no", "on", "off", "y", "n"}
+
+
+def yaml_number(text):
+    """A whole number as plain YAML, anything else as a quoted string."""
+    return text if text.isdigit() else yaml_scalar(text)
+
+
+def yaml_scalar(text):
+    """A string as YAML, double-quoted when plain text would read back as
+    something else."""
+    plain = (text == text.strip() and text.lower() not in _YAML_WORDS
+             and text[0] not in _YAML_SPECIAL_FIRST
+             and not _YAML_UNSAFE.search(text)
+             and not looks_like_number(text))
+    if plain:
+        return text
+    escaped = _YAML_ESCAPE.sub(
+        lambda m: {"\\": "\\\\", '"': '\\"'}.get(m.group(0), f"\\u{ord(m.group(0)):04x}"),
+        text)
+    return f'"{escaped}"'
+
+
+################################################################################
 ##########   MODULE-LEVEL HELPERS
 ################################################################################
 
@@ -1575,7 +1873,8 @@ def usage():
     print("  [--sorting=(alpha|repeaters-first|analog-first)]")
     print("  [--hotspot-tx-permit=(always|same-color-code)]")
     print("  [--nicknames=(off|prefix|suffix)]")
-    print(f"  [--cps-format=({'|'.join(format_names_in(default_config_directory()))})]")
+    names = format_names_in(default_config_directory()) + [QDMR_FORMAT]
+    print(f"  [--cps-format=({'|'.join(names)})]")
     sys.exit(255)
 
 
@@ -1625,7 +1924,9 @@ def handle_command_line_args(argv):
     validate_hotspot_mode(args.hotspot_tx_permit)
     validate_nickname_mode(args.nicknames)
 
-    if (args.analog_csv is None or args.digital_others_csv is None
+    others_needed = args.cps_format != QDMR_FORMAT
+    if (args.analog_csv is None
+            or (others_needed and args.digital_others_csv is None)
             or args.digital_repeaters_csv is None or args.talkgroups_csv is None
             or args.output_directory is None):
         usage()
@@ -1653,7 +1954,8 @@ def main(argv=None):
                 f"import into the wrong fields. Compare them against a codeplug "
                 f"exported from your own CPS before trusting them.")
 
-    builder = ConfigBuilder(sort_mode=args.sorting,
+    builder_class = QdmrBuilder if cps_format.name == QDMR_FORMAT else ConfigBuilder
+    builder = builder_class(sort_mode=args.sorting,
                             hotspot_tx_permit=args.hotspot_tx_permit,
                             nickname_mode=args.nicknames,
                             cps_format=cps_format,

@@ -92,7 +92,7 @@
   "illegal-name-ignored": {
     "exit": 255,
     "files": {},
-    "output": "ERROR: Invalid CPS Format: '9 spaces' is not one of: 0, 1, 2, 3, 4 [On line #0 of none file.]\n"
+    "output": "ERROR: Invalid CPS Format: '9 spaces' is not one of: 0, 1, 2, 3, 4, qdmr [On line #0 of none file.]\n"
   },
   "labelled-and-tested": {
     "exit": 0,
@@ -172,7 +172,7 @@
   "unknown-format": {
     "exit": 255,
     "files": {},
-    "output": "ERROR: Invalid CPS Format: 'nope' is not one of: 0, 1, 2, 3, 4, 9 [On line #0 of none file.]\n"
+    "output": "ERROR: Invalid CPS Format: 'nope' is not one of: 0, 1, 2, 3, 4, 9, qdmr [On line #0 of none file.]\n"
   },
   "unknown-header": {
     "exit": 255,

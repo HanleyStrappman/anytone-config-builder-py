@@ -1,0 +1,2950 @@
+version: 0.15.1
+contacts:
+  - dmr: {id: tg1, name: ARRG 2, type: GroupCall, number: 31418}
+  - dmr: {id: tg2, name: Audio Test 2, type: GroupCall, number: 9999}
+  - dmr: {id: tg3, name: Baynet 2, type: GroupCall, number: 31075}
+  - dmr: {id: tg4, name: BC 1, type: GroupCall, number: 3027}
+  - dmr: {id: tg5, name: BC 2, type: GroupCall, number: 103027}
+  - dmr: {id: tg6, name: Bridge 2, type: GroupCall, number: 3100}
+  - dmr: {id: tg7, name: Cactus 2, type: GroupCall, number: 3185}
+  - dmr: {id: tg8, name: California 1, type: GroupCall, number: 3106}
+  - dmr: {id: tg9, name: Canada 2, type: GroupCall, number: 302}
+  - dmr: {id: tg10, name: Cascades 1, type: GroupCall, number: 3191}
+  - dmr: {id: tg11, name: Hawaii 1-2, type: GroupCall, number: 3115}
+  - dmr: {id: tg12, name: I-5 1, type: GroupCall, number: 3168}
+  - dmr: {id: tg13, name: I-84 2, type: GroupCall, number: 31419}
+  - dmr: {id: tg14, name: Idaho 1, type: GroupCall, number: 3116}
+  - dmr: {id: tg15, name: Idaho ARES 2, type: GroupCall, number: 31160}
+  - dmr: {id: tg16, name: Inland 2, type: GroupCall, number: 465263}
+  - dmr: {id: tg17, name: Local 1, type: GroupCall, number: 3181}
+  - dmr: {id: tg18, name: Metro 2, type: GroupCall, number: 3166}
+  - dmr: {id: tg19, name: Michigan 1, type: GroupCall, number: 3126}
+  - dmr: {id: tg20, name: Montana 2, type: GroupCall, number: 3130}
+  - dmr: {id: tg21, name: Mountain 2, type: GroupCall, number: 3177}
+  - dmr: {id: tg22, name: MPRG 1-2, type: GroupCall, number: 31301}
+  - dmr: {id: tg23, name: N.America 2, type: GroupCall, number: 3163}
+  - dmr: {id: tg24, name: Net 2, type: GroupCall, number: 31002}
+  - dmr: {id: tg25, name: Ontario 2, type: GroupCall, number: 3023}
+  - dmr: {id: tg26, name: OR Central 2, type: GroupCall, number: 31411}
+  - dmr: {id: tg27, name: Oregon 1, type: GroupCall, number: 3141}
+  - dmr: {id: tg28, name: Parrot 1, type: GroupCall, number: 9998}
+  - dmr: {id: tg29, name: PNW 1, type: GroupCall, number: 3187}
+  - dmr: {id: tg30, name: PNW 2, type: GroupCall, number: 103187}
+  - dmr: {id: tg31, name: PNW Rgnl 2, type: GroupCall, number: 31771}
+  - dmr: {id: tg32, name: RACOM ARC 2, type: GroupCall, number: 315310}
+  - dmr: {id: tg33, name: SAR-WV 2, type: GroupCall, number: 314122}
+  - dmr: {id: tg34, name: SNARS 1-2, type: GroupCall, number: 31328}
+  - dmr: {id: tg35, name: SoCal 2, type: GroupCall, number: 31066}
+  - dmr: {id: tg36, name: TAC 1-2, type: GroupCall, number: 8951}
+  - dmr: {id: tg37, name: TAC 2-2, type: GroupCall, number: 8952}
+  - dmr: {id: tg38, name: TAC 3-2, type: GroupCall, number: 8953}
+  - dmr: {id: tg39, name: TAC 310-2, type: GroupCall, number: 310}
+  - dmr: {id: tg40, name: TAC 311-2, type: GroupCall, number: 311}
+  - dmr: {id: tg41, name: TAC 312-2, type: GroupCall, number: 312}
+  - dmr: {id: tg42, name: USA 2, type: GroupCall, number: 1776}
+  - dmr: {id: tg43, name: Utah 2, type: GroupCall, number: 3149}
+  - dmr: {id: tg44, name: Washington 1, type: GroupCall, number: 3153}
+  - dmr: {id: tg45, name: Washington 2, type: GroupCall, number: 103153}
+  - dmr: {id: tg46, name: Worldwide 2, type: GroupCall, number: 3161}
+  - dmr: {id: tg47, name: WVisayas5156, type: GroupCall, number: 5156}
+  - dmr: {id: tg48, name: WW English 2, type: GroupCall, number: 13}
+groupLists:
+  - {id: gl1, name: ARA TS1, contacts: [tg4, tg8, tg10, tg12, tg14, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl2, name: ARA TS2, contacts: [tg2, tg6, tg18, tg20, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45]}
+  - {id: gl3, name: BC2 TS1, contacts: [tg4, tg12, tg28, tg29, tg44]}
+  - {id: gl4, name: BC2 TS2, contacts: [tg5, tg9, tg23, tg25, tg30, tg31, tg39, tg45, tg46, tg48]}
+  - {id: gl5, name: BVC TS1, contacts: [tg4, tg8, tg10, tg12, tg14, tg17, tg19, tg27, tg28, tg29, tg44]}
+  - {id: gl6, name: BVC TS2, contacts: [tg2, tg6, tg9, tg11, tg18, tg21, tg24, tg30, tg31, tg34, tg36, tg37, tg39, tg40, tg41, tg42, tg45]}
+  - {id: gl7, name: BVV TS2, contacts: [tg2, tg6, tg7, tg18, tg21, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg45]}
+  - {id: gl8, name: BEU TS1, contacts: [tg4, tg10, tg12, tg14, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl9, name: BEU TS2, contacts: [tg2, tg6, tg9, tg18, tg20, tg21, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg42, tg45]}
+  - {id: gl10, name: BEV TS2, contacts: [tg2, tg9, tg18, tg20, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg45]}
+  - {id: gl11, name: BPB TS1, contacts: [tg10, tg14, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl12, name: BPB TS2, contacts: [tg2, tg18, tg23, tg26, tg30, tg31, tg36, tg39, tg40, tg41, tg45, tg46]}
+  - {id: gl13, name: BIJ TS1, contacts: [tg4, tg8, tg10, tg14, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl14, name: BIJ TS2, contacts: [tg1, tg2, tg3, tg6, tg13, tg16, tg18, tg20, tg21, tg22, tg23, tg24, tg30, tg31, tg35, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45, tg46]}
+  - {id: gl15, name: BOG TS2, contacts: [tg2, tg3, tg6, tg13, tg16, tg18, tg20, tg21, tg22, tg23, tg24, tg30, tg31, tg35, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45, tg46]}
+  - {id: gl16, name: BPC TS1, contacts: [tg4, tg10, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl17, name: BPC TS2, contacts: [tg2, tg11, tg13, tg18, tg30, tg31, tg36, tg45]}
+  - {id: gl18, name: CAB TS1, contacts: [tg8, tg10, tg14, tg17, tg27, tg28, tg44]}
+  - {id: gl19, name: CAB TS2, contacts: [tg2, tg6, tg7, tg15, tg18, tg21, tg23, tg30, tg31, tg35, tg36, tg37, tg38, tg39, tg40, tg41, tg45, tg46, tg48]}
+  - {id: gl20, name: CAW TS1, contacts: [tg10, tg14, tg17, tg27, tg28]}
+  - {id: gl21, name: CAW TS2, contacts: [tg2, tg6, tg7, tg11, tg15, tg18, tg21, tg23, tg30, tg31, tg35, tg36, tg37, tg38, tg39, tg40, tg41, tg45, tg46, tg48]}
+  - {id: gl22, name: CAH TS2, contacts: [tg2, tg3, tg6, tg13, tg16, tg18, tg20, tg21, tg22, tg23, tg24, tg30, tg31, tg35, tg36, tg37, tg39, tg40, tg41, tg42, tg43, tg45, tg46]}
+  - {id: gl23, name: CDM TS1, contacts: [tg4, tg10, tg14, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl24, name: CDM TS2, contacts: [tg2, tg6, tg15, tg18, tg20, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg42, tg43, tg45]}
+  - {id: gl25, name: CHB TS1, contacts: [tg4, tg10, tg12, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl26, name: CHB TS2, contacts: [tg2, tg6, tg18, tg21, tg23, tg24, tg30, tg31, tg35, tg36, tg37, tg38, tg39, tg42, tg45]}
+  - {id: gl27, name: CDA TS1, contacts: [tg4, tg10, tg14, tg17, tg27, tg28, tg29, tg44, tg47]}
+  - {id: gl28, name: CDA TS2, contacts: [tg2, tg6, tg15, tg18, tg20, tg22, tg30, tg31, tg32, tg34, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg45, tg48]}
+  - {id: gl29, name: COM TS2, contacts: [tg2, tg6, tg18, tg20, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45]}
+  - {id: gl30, name: DCV TS2, contacts: [tg2, tg18, tg20, tg21, tg30, tg31, tg33, tg34, tg36, tg37, tg38, tg39, tg42, tg43, tg45]}
+  - {id: gl31, name: ELV TS2, contacts: [tg2, tg6, tg9, tg18, tg20, tg21, tg23, tg24, tg30, tg31, tg34, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg45, tg46, tg48]}
+  - {id: gl32, name: EPB TS2, contacts: [tg2, tg6, tg18, tg20, tg23, tg24, tg30, tg31, tg32, tg36, tg37, tg39, tg40, tg42, tg45, tg46, tg48]}
+  - {id: gl33, name: HOD TS2, contacts: [tg2, tg3, tg6, tg13, tg16, tg18, tg20, tg21, tg22, tg23, tg24, tg30, tg31, tg35, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45]}
+  - {id: gl34, name: LEW TS2, contacts: [tg2, tg6, tg9, tg15, tg18, tg20, tg22, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45]}
+  - {id: gl35, name: LVR TS1, contacts: [tg10, tg12, tg14, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl36, name: LVR TS2, contacts: [tg2, tg6, tg18, tg21, tg23, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg45]}
+  - {id: gl37, name: MNZ TS1, contacts: [tg8, tg10, tg14, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl38, name: MNZ TS2, contacts: [tg2, tg18, tg20, tg24, tg30, tg31, tg36, tg37, tg42, tg43, tg45]}
+  - {id: gl39, name: MMB TS1, contacts: [tg4, tg10, tg14, tg27, tg28, tg29, tg44]}
+  - {id: gl40, name: MMB TS2, contacts: [tg20, tg30, tg31, tg36, tg37, tg43, tg45]}
+  - {id: gl41, name: MMD TS1, contacts: [tg4, tg8, tg10, tg12, tg14, tg27, tg28, tg29, tg44]}
+  - {id: gl42, name: MMD TS2, contacts: [tg2, tg20, tg24, tg30, tg31, tg36, tg37, tg38, tg42, tg43, tg45]}
+  - {id: gl43, name: MMO TS1, contacts: [tg10, tg14, tg27, tg28, tg29, tg44]}
+  - {id: gl44, name: MMO TS2, contacts: [tg1, tg13, tg26, tg31, tg36, tg37, tg45]}
+  - {id: gl45, name: MMP TS1, contacts: [tg27, tg28, tg44]}
+  - {id: gl46, name: MMP TS2, contacts: [tg16, tg31, tg36, tg37]}
+  - {id: gl47, name: MMR TS2, contacts: [tg2, tg13, tg26, tg30, tg31, tg36, tg37, tg38, tg45]}
+  - {id: gl48, name: MMS TS2, contacts: [tg2, tg20, tg30, tg31, tg36, tg37, tg38, tg43, tg45]}
+  - {id: gl49, name: MMT TS2, contacts: [tg2, tg6, tg20, tg30, tg31, tg32, tg36, tg37, tg38, tg42, tg43, tg45]}
+  - {id: gl50, name: MMW TS1, contacts: [tg4, tg10, tg12, tg14, tg27, tg28, tg29, tg44]}
+  - {id: gl51, name: MHG TS2, contacts: [tg1, tg2, tg3, tg6, tg13, tg16, tg18, tg20, tg21, tg22, tg23, tg24, tg26, tg30, tg31, tg32, tg35, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45, tg46]}
+  - {id: gl52, name: NMU TS2, contacts: [tg2, tg13, tg18, tg20, tg23, tg30, tg31, tg32, tg36, tg37, tg38, tg39, tg42, tg43, tg45]}
+  - {id: gl53, name: OCS TS2, contacts: [tg2, tg6, tg18, tg20, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg42, tg43, tg45]}
+  - {id: gl54, name: PAU TS2, contacts: [tg2, tg18, tg20, tg22, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg42, tg43, tg45]}
+  - {id: gl55, name: PAV TS2, contacts: [tg2, tg6, tg9, tg13, tg18, tg20, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45]}
+  - {id: gl56, name: POP TS2, contacts: [tg2, tg13, tg18, tg24, tg30, tg31, tg36, tg45]}
+  - {id: gl57, name: GRZ TS2, contacts: [tg1, tg2, tg6, tg18, tg23, tg24, tg26, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45]}
+  - {id: gl58, name: PHH TS1, contacts: [tg10, tg17, tg27, tg28, tg29, tg44]}
+  - {id: gl59, name: PHH TS2, contacts: [tg2, tg18, tg20, tg30, tg31, tg36, tg39, tg45]}
+  - {id: gl60, name: RRU TS1, contacts: [tg10, tg12, tg14, tg17, tg19, tg27, tg28, tg29, tg44]}
+  - {id: gl61, name: RRU TS2, contacts: [tg2, tg18, tg20, tg21, tg30, tg31, tg32, tg36, tg37, tg38, tg43, tg45]}
+  - {id: gl62, name: RRV TS2, contacts: [tg2, tg18, tg21, tg30, tg31, tg36, tg37, tg38, tg40, tg43, tg45]}
+  - {id: gl63, name: SJB TS2, contacts: [tg2, tg6, tg18, tg20, tg22, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45]}
+  - {id: gl64, name: SLP TS2, contacts: [tg2, tg6, tg18, tg20, tg23, tg24, tg26, tg30, tg31, tg33, tg36, tg37, tg38, tg42, tg43, tg45]}
+  - {id: gl65, name: SMF TS2, contacts: [tg2, tg6, tg9, tg18, tg20, tg21, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45, tg46]}
+  - {id: gl66, name: SEC TS2, contacts: [tg2, tg18, tg20, tg30, tg31, tg32, tg36, tg37, tg38, tg42, tg43, tg45]}
+  - {id: gl67, name: SHL TS2, contacts: [tg2, tg6, tg18, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg42, tg45]}
+  - {id: gl68, name: SRv TS2, contacts: [tg2, tg6, tg18, tg23, tg24, tg30, tg31, tg32, tg36, tg37, tg38, tg39, tg42, tg43, tg45]}
+  - {id: gl69, name: SKU TS2, contacts: [tg2, tg6, tg9, tg18, tg21, tg23, tg24, tg30, tg31, tg32, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45, tg46, tg48]}
+  - {id: gl70, name: SPL TS2, contacts: [tg2, tg6, tg9, tg18, tg23, tg24, tg30, tg31, tg32, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg45, tg46, tg48]}
+  - {id: gl71, name: SUL TS1, contacts: [tg4, tg12, tg14, tg17, tg27, tg28, tg44]}
+  - {id: gl72, name: SUL TS2, contacts: [tg18, tg30, tg31, tg39, tg40, tg41, tg45]}
+  - {id: gl73, name: TB2 TS2, contacts: [tg2, tg6, tg18, tg20, tg21, tg23, tg24, tg30, tg31, tg35, tg36, tg37, tg38, tg39, tg42, tg43, tg45]}
+  - {id: gl74, name: TBU TS2, contacts: [tg2, tg6, tg11, tg18, tg21, tg23, tg24, tg30, tg31, tg34, tg36, tg37, tg39, tg40, tg41, tg42, tg45]}
+  - {id: gl75, name: TBV TS2, contacts: [tg2, tg16, tg18, tg20, tg24, tg30, tg31, tg36, tg37, tg38, tg41, tg42, tg45]}
+  - {id: gl76, name: TAR TS2, contacts: [tg2, tg6, tg7, tg9, tg18, tg20, tg21, tg24, tg30, tg31, tg34, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg45]}
+  - {id: gl77, name: TRU TS2, contacts: [tg2, tg6, tg18, tg20, tg23, tg30, tg31, tg32, tg36, tg37, tg38, tg39, tg42, tg43, tg45]}
+  - {id: gl78, name: TRV TS2, contacts: [tg2, tg13, tg18, tg23, tg30, tg31, tg32, tg38, tg39, tg42, tg45]}
+  - {id: gl79, name: TLE TS2, contacts: [tg2, tg18, tg20, tg24, tg30, tg31, tg36, tg37, tg38, tg45]}
+  - {id: gl80, name: BCM TS2, contacts: [tg2, tg6, tg18, tg20, tg21, tg23, tg24, tg30, tg31, tg34, tg36, tg37, tg38, tg39, tg40, tg41, tg42, tg43, tg45, tg46]}
+  - {id: gl81, name: WEN TS2, contacts: [tg2, tg6, tg18, tg20, tg23, tg24, tg30, tg31, tg36, tg37, tg38, tg39, tg42, tg43, tg45, tg46]}
+  - {id: gl82, name: WRZ TS2, contacts: [tg2, tg6, tg18, tg20, tg23, tg30, tg31, tg32, tg36, tg37, tg38, tg39, tg42, tg43, tg45, tg46]}
+  - {id: gl83, name: YAK TS2, contacts: [tg2, tg6, tg18, tg20, tg23, tg24, tg30, tg31, tg32, tg36, tg37, tg38, tg39, tg42, tg45, tg46]}
+channels:
+  - fm:
+      id: ch1
+      name: 144.39 aprs Rx
+      rxFrequency: 144.39 MHz
+      txFrequency: 144.39 MHz
+      rxOnly: false
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch2
+      name: 146.500 aprs
+      rxFrequency: 146.5 MHz
+      txFrequency: 146.5 MHz
+      rxOnly: false
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch3
+      name: 4.39 Alert 100.0
+      rxFrequency: 144.39 MHz
+      txFrequency: 144.39 MHz
+      rxOnly: false
+      txTone: {ctcss: 100.0 Hz}
+      bandwidth: Wide
+      power: High
+  - dmr:
+      id: ch4
+      name: ARA TS1
+      rxFrequency: 147.4125 MHz
+      txFrequency: 146.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch5
+      name: ARA TS2
+      rxFrequency: 147.4125 MHz
+      txFrequency: 146.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl2
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch6
+      name: BC2 TS1
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch7
+      name: BC2 TS2
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch8
+      name: BC1 TS1
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch9
+      name: BC1 TS2
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch10
+      name: BCN TS1
+      rxFrequency: 440.825 MHz
+      txFrequency: 445.825 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch11
+      name: BCN TS2
+      rxFrequency: 440.825 MHz
+      txFrequency: 445.825 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch12
+      name: BCW TS1
+      rxFrequency: 444.6 MHz
+      txFrequency: 449.6 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch13
+      name: BCW TS2
+      rxFrequency: 444.6 MHz
+      txFrequency: 449.6 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch14
+      name: BSQ TS1
+      rxFrequency: 443.85 MHz
+      txFrequency: 448.85 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 3
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch15
+      name: BSQ TS2
+      rxFrequency: 443.85 MHz
+      txFrequency: 448.85 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 3
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch16
+      name: BCU TS1
+      rxFrequency: 442.175 MHz
+      txFrequency: 447.175 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch17
+      name: BCU TS2
+      rxFrequency: 442.175 MHz
+      txFrequency: 447.175 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch18
+      name: BCS TS1
+      rxFrequency: 443.4 MHz
+      txFrequency: 448.4 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch19
+      name: BCS TS2
+      rxFrequency: 443.4 MHz
+      txFrequency: 448.4 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch20
+      name: BCX TS1
+      rxFrequency: 440.5 MHz
+      txFrequency: 445.5 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch21
+      name: BCX TS2
+      rxFrequency: 440.5 MHz
+      txFrequency: 445.5 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch22
+      name: BCV TS1
+      rxFrequency: 145.55 MHz
+      txFrequency: 144.95 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch23
+      name: BCV TS2
+      rxFrequency: 145.55 MHz
+      txFrequency: 144.95 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch24
+      name: BCB TS1
+      rxFrequency: 443.85 MHz
+      txFrequency: 448.85 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS1
+      groupList: gl3
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch25
+      name: BCB TS2
+      rxFrequency: 443.85 MHz
+      txFrequency: 448.85 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS2
+      groupList: gl4
+      contact: tg5
+      power: High
+  - dmr:
+      id: ch26
+      name: BVC TS1
+      rxFrequency: 441.2875 MHz
+      txFrequency: 446.2875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl5
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch27
+      name: BVC TS2
+      rxFrequency: 441.2875 MHz
+      txFrequency: 446.2875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl6
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch28
+      name: BVV TS1
+      rxFrequency: 147.025 MHz
+      txFrequency: 147.625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch29
+      name: BVV TS2
+      rxFrequency: 147.025 MHz
+      txFrequency: 147.625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl7
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch30
+      name: BEU TS1
+      rxFrequency: 440.925 MHz
+      txFrequency: 445.925 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl8
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch31
+      name: BEU TS2
+      rxFrequency: 440.925 MHz
+      txFrequency: 445.925 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl9
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch32
+      name: BEV TS1
+      rxFrequency: 146.5 MHz
+      txFrequency: 147.5 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch33
+      name: BEV TS2
+      rxFrequency: 146.5 MHz
+      txFrequency: 147.5 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl10
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch34
+      name: BPB TS1
+      rxFrequency: 440.9375 MHz
+      txFrequency: 445.9375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl11
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch35
+      name: BPB TS2
+      rxFrequency: 440.9375 MHz
+      txFrequency: 445.9375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl12
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch36
+      name: BIJ TS1
+      rxFrequency: 443.325 MHz
+      txFrequency: 448.325 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch37
+      name: BIJ TS2
+      rxFrequency: 443.325 MHz
+      txFrequency: 448.325 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl14
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch38
+      name: BOG TS1
+      rxFrequency: 443.375 MHz
+      txFrequency: 448.375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch39
+      name: BOG TS2
+      rxFrequency: 443.375 MHz
+      txFrequency: 448.375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl15
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch40
+      name: BPC TS1
+      rxFrequency: 444.1125 MHz
+      txFrequency: 449.1125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 7
+      timeSlot: TS1
+      groupList: gl16
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch41
+      name: BPC TS2
+      rxFrequency: 444.1125 MHz
+      txFrequency: 449.1125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 7
+      timeSlot: TS2
+      groupList: gl17
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch42
+      name: CAB TS1
+      rxFrequency: 446.0625 MHz
+      txFrequency: 441.0625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS1
+      groupList: gl18
+      contact: tg8
+      power: High
+  - dmr:
+      id: ch43
+      name: CAB TS2
+      rxFrequency: 446.0625 MHz
+      txFrequency: 441.0625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS2
+      groupList: gl19
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch44
+      name: CAW TS1
+      rxFrequency: 449.0375 MHz
+      txFrequency: 444.0375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS1
+      groupList: gl20
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch45
+      name: CAW TS2
+      rxFrequency: 449.0375 MHz
+      txFrequency: 444.0375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS2
+      groupList: gl21
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch46
+      name: CAH TS1
+      rxFrequency: 443.325 MHz
+      txFrequency: 448.325 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch47
+      name: CAH TS2
+      rxFrequency: 443.325 MHz
+      txFrequency: 448.325 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl22
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch48
+      name: CDM TS1
+      rxFrequency: 146.4500 MHz
+      txFrequency: 147.4500 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch49
+      name: CDM TS2
+      rxFrequency: 146.4500 MHz
+      txFrequency: 147.4500 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl24
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch50
+      name: CHB TS1
+      rxFrequency: 146.5 MHz
+      txFrequency: 147.5 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl25
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch51
+      name: CHB TS2
+      rxFrequency: 146.5 MHz
+      txFrequency: 147.5 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl26
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch52
+      name: CDA TS1
+      rxFrequency: 440.925 MHz
+      txFrequency: 445.925 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl27
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch53
+      name: CDA TS2
+      rxFrequency: 440.925 MHz
+      txFrequency: 445.925 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl28
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch54
+      name: COL TS1
+      rxFrequency: 443.100 MHz
+      txFrequency: 448.100 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch55
+      name: COL TS2
+      rxFrequency: 443.100 MHz
+      txFrequency: 448.100 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl14
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch56
+      name: COM TS1
+      rxFrequency: 146.900 MHz
+      txFrequency: 146.300 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch57
+      name: COM TS2
+      rxFrequency: 146.900 MHz
+      txFrequency: 146.300 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl29
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch58
+      name: DCV TS1
+      rxFrequency: 442.8875 MHz
+      txFrequency: 447.8875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl8
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch59
+      name: DCV TS2
+      rxFrequency: 442.8875 MHz
+      txFrequency: 447.8875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl30
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch60
+      name: ELV TS1
+      rxFrequency: 147.4125 MHz
+      txFrequency: 146.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch61
+      name: ELV TS2
+      rxFrequency: 147.4125 MHz
+      txFrequency: 146.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl31
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch62
+      name: EPB TS1
+      rxFrequency: 147.4125 MHz
+      txFrequency: 146.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch63
+      name: EPB TS2
+      rxFrequency: 147.4125 MHz
+      txFrequency: 146.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl32
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch64
+      name: GRH TS1
+      rxFrequency: 443.075 MHz
+      txFrequency: 448.075 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch65
+      name: GRH TS2
+      rxFrequency: 443.075 MHz
+      txFrequency: 448.075 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl14
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch66
+      name: HIS TS1
+      rxFrequency: 440.8125 MHz
+      txFrequency: 445.8125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch67
+      name: HIS TS2
+      rxFrequency: 440.8125 MHz
+      txFrequency: 445.8125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl14
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch68
+      name: HOB TS1
+      rxFrequency: 443.075 MHz
+      txFrequency: 448.075 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch69
+      name: HOB TS2
+      rxFrequency: 443.075 MHz
+      txFrequency: 448.075 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl15
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch70
+      name: HOD TS1
+      rxFrequency: 443.0875 MHz
+      txFrequency: 448.0875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch71
+      name: HOD TS2
+      rxFrequency: 443.0875 MHz
+      txFrequency: 448.0875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl33
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch72
+      name: LEW TS1
+      rxFrequency: 442.1 MHz
+      txFrequency: 447.1 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch73
+      name: LEW TS2
+      rxFrequency: 442.1 MHz
+      txFrequency: 447.1 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl34
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch74
+      name: LVR TS1
+      rxFrequency: 441.7 MHz
+      txFrequency: 446.7 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl35
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch75
+      name: LVR TS2
+      rxFrequency: 441.7 MHz
+      txFrequency: 446.7 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl36
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch76
+      name: MNZ TS1
+      rxFrequency: 440.225 MHz
+      txFrequency: 445.225 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl37
+      contact: tg8
+      power: High
+  - dmr:
+      id: ch77
+      name: MNZ TS2
+      rxFrequency: 440.225 MHz
+      txFrequency: 445.225 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl38
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch78
+      name: MMB TS1
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl39
+      contact: tg4
+      power: Low
+  - dmr:
+      id: ch79
+      name: MMB TS2
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl40
+      contact: tg20
+      power: Low
+  - dmr:
+      id: ch80
+      name: MMD TS1
+      rxFrequency: 430.4375 MHz
+      txFrequency: 439.4375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl41
+      contact: tg4
+      power: Low
+  - dmr:
+      id: ch81
+      name: MMD TS2
+      rxFrequency: 430.4375 MHz
+      txFrequency: 439.4375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl42
+      contact: tg2
+      power: Low
+  - dmr:
+      id: ch82
+      name: MMO TS1
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl43
+      contact: tg10
+      power: Low
+  - dmr:
+      id: ch83
+      name: MMO TS2
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl44
+      contact: tg1
+      power: Low
+  - dmr:
+      id: ch84
+      name: MMP TS1
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl45
+      contact: tg27
+      power: Low
+  - dmr:
+      id: ch85
+      name: MMP TS2
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl46
+      contact: tg16
+      power: Low
+  - dmr:
+      id: ch86
+      name: MMR TS1
+      rxFrequency: 430.4375 MHz
+      txFrequency: 439.4375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl39
+      contact: tg4
+      power: Low
+  - dmr:
+      id: ch87
+      name: MMR TS2
+      rxFrequency: 430.4375 MHz
+      txFrequency: 439.4375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl47
+      contact: tg2
+      power: Low
+  - dmr:
+      id: ch88
+      name: MMS TS1
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl39
+      contact: tg4
+      power: Low
+  - dmr:
+      id: ch89
+      name: MMS TS2
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl48
+      contact: tg2
+      power: Low
+  - dmr:
+      id: ch90
+      name: MMT TS1
+      rxFrequency: 430.4375 MHz
+      txFrequency: 439.4375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl39
+      contact: tg4
+      power: Low
+  - dmr:
+      id: ch91
+      name: MMT TS2
+      rxFrequency: 430.4375 MHz
+      txFrequency: 439.4375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl49
+      contact: tg2
+      power: Low
+  - dmr:
+      id: ch92
+      name: MMW TS1
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl50
+      contact: tg4
+      power: Low
+  - dmr:
+      id: ch93
+      name: MMW TS2
+      rxFrequency: 430.4125 MHz
+      txFrequency: 430.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl48
+      contact: tg2
+      power: Low
+  - dmr:
+      id: ch94
+      name: MHG TS1
+      rxFrequency: 444.150 MHz
+      txFrequency: 449.150 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch95
+      name: MHG TS2
+      rxFrequency: 444.150 MHz
+      txFrequency: 449.150 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl51
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch96
+      name: NMU TS1
+      rxFrequency: 440.7375 MHz
+      txFrequency: 445.7375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch97
+      name: NMU TS2
+      rxFrequency: 440.7375 MHz
+      txFrequency: 445.7375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl52
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch98
+      name: NMV TS1
+      rxFrequency: 146.4875 MHz
+      txFrequency: 147.4875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch99
+      name: NMV TS2
+      rxFrequency: 146.4875 MHz
+      txFrequency: 147.4875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl52
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch100
+      name: OCS TS1
+      rxFrequency: 146.4125 MHz
+      txFrequency: 147.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch101
+      name: OCS TS2
+      rxFrequency: 146.4125 MHz
+      txFrequency: 147.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl53
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch102
+      name: PAU TS1
+      rxFrequency: 444.1500 MHz
+      txFrequency: 449.1500 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch103
+      name: PAU TS2
+      rxFrequency: 444.1500 MHz
+      txFrequency: 449.1500 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl54
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch104
+      name: PAV TS1
+      rxFrequency: 147.4125 MHz
+      txFrequency: 146.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch105
+      name: PAV TS2
+      rxFrequency: 147.4125 MHz
+      txFrequency: 146.4125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl55
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch106
+      name: PNH TS1
+      rxFrequency: 444.8375 MHz
+      txFrequency: 449.8375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch107
+      name: PNH TS2
+      rxFrequency: 444.8375 MHz
+      txFrequency: 449.8375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl14
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch108
+      name: POM TS1
+      rxFrequency: 441.325 MHz
+      txFrequency: 446.325 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 7
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch109
+      name: POM TS2
+      rxFrequency: 441.325 MHz
+      txFrequency: 446.325 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 7
+      timeSlot: TS2
+      groupList: gl14
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch110
+      name: POP TS1
+      rxFrequency: 444.8375 MHz
+      txFrequency: 449.8375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 7
+      timeSlot: TS1
+      groupList: gl25
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch111
+      name: POP TS2
+      rxFrequency: 444.8375 MHz
+      txFrequency: 449.8375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 7
+      timeSlot: TS2
+      groupList: gl56
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch112
+      name: POS TS1
+      rxFrequency: 440.5125 MHz
+      txFrequency: 445.5125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch113
+      name: POS TS2
+      rxFrequency: 440.5125 MHz
+      txFrequency: 445.5125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl14
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch114
+      name: GRZ TS1
+      rxFrequency: 440.5750 MHz
+      txFrequency: 445.5750 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch115
+      name: GRZ TS2
+      rxFrequency: 440.5750 MHz
+      txFrequency: 445.5750 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl57
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch116
+      name: PRT TS1
+      rxFrequency: 441.25 MHz
+      txFrequency: 446.25 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl11
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch117
+      name: PRT TS2
+      rxFrequency: 441.25 MHz
+      txFrequency: 446.25 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl12
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch118
+      name: PHH TS1
+      rxFrequency: 147.38 MHz
+      txFrequency: 146.78 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl58
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch119
+      name: PHH TS2
+      rxFrequency: 147.38 MHz
+      txFrequency: 146.78 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl59
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch120
+      name: PUW TS1
+      rxFrequency: 440.7 MHz
+      txFrequency: 445.7 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch121
+      name: PUW TS2
+      rxFrequency: 440.7 MHz
+      txFrequency: 445.7 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl54
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch122
+      name: RRU TS1
+      rxFrequency: 440.7125 MHz
+      txFrequency: 445.7125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl60
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch123
+      name: RRU TS2
+      rxFrequency: 440.7125 MHz
+      txFrequency: 445.7125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl61
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch124
+      name: RRV TS1
+      rxFrequency: 146.4875 MHz
+      txFrequency: 147.4875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS1
+      groupList: gl16
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch125
+      name: RRV TS2
+      rxFrequency: 146.4875 MHz
+      txFrequency: 147.4875 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS2
+      groupList: gl62
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch126
+      name: SJB TS1
+      rxFrequency: 443.7500 MHz
+      txFrequency: 448.7500 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch127
+      name: SJB TS2
+      rxFrequency: 443.7500 MHz
+      txFrequency: 448.7500 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl63
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch128
+      name: SLP TS1
+      rxFrequency: 145.350 MHz
+      txFrequency: 144.750 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl8
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch129
+      name: SLP TS2
+      rxFrequency: 145.350 MHz
+      txFrequency: 144.750 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl64
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch130
+      name: SPH TS1
+      rxFrequency: 441.2750 MHz
+      txFrequency: 446.2750 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl8
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch131
+      name: SPH TS2
+      rxFrequency: 441.2750 MHz
+      txFrequency: 446.2750 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl30
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch132
+      name: SMF TS1
+      rxFrequency: 444.1625 MHz
+      txFrequency: 449.1625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch133
+      name: SMF TS2
+      rxFrequency: 444.1625 MHz
+      txFrequency: 449.1625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl65
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch134
+      name: STU TS1
+      rxFrequency: 440.3375 MHz
+      txFrequency: 445.3375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch135
+      name: STU TS2
+      rxFrequency: 440.3375 MHz
+      txFrequency: 445.3375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl65
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch136
+      name: STV TS1
+      rxFrequency: 146.5000 MHz
+      txFrequency: 147.5000 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch137
+      name: STV TS2
+      rxFrequency: 146.5000 MHz
+      txFrequency: 147.5000 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl65
+      contact: tg2
+      power: High
+  - fm:
+      id: ch138
+      name: 440.1000 K7SLB
+      rxFrequency: 440.1 MHz
+      txFrequency: 445.1 MHz
+      rxOnly: false
+      txTone: {ctcss: 110.9 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch139
+      name: 440.5250 W7ACS
+      rxFrequency: 440.525 MHz
+      txFrequency: 445.525 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch140
+      name: 440.6500 K7CH
+      rxFrequency: 440.65 MHz
+      txFrequency: 445.65 MHz
+      rxOnly: false
+      txTone: {ctcss: 100.0 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch141
+      name: 441.8000 W7AW
+      rxFrequency: 441.8 MHz
+      txFrequency: 446.8 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch142
+      name: 442.0750 K7NWS
+      rxFrequency: 442.075 MHz
+      txFrequency: 447.075 MHz
+      rxOnly: false
+      txTone: {ctcss: 110.9 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch143
+      name: 442.8750 WA7UHF
+      rxFrequency: 442.875 MHz
+      txFrequency: 447.875 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch144
+      name: 442.9000 WA7LZO
+      rxFrequency: 442.9 MHz
+      txFrequency: 447.9 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch145
+      name: 443.0000 WA7ACS
+      rxFrequency: 443 MHz
+      txFrequency: 448 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch146
+      name: 443.4750 WA7ACS
+      rxFrequency: 443.475 MHz
+      txFrequency: 448.475 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch147
+      name: 443.5000 W7VMI
+      rxFrequency: 443.5 MHz
+      txFrequency: 448.5 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch148
+      name: 443.5500 W7SRZ
+      rxFrequency: 443.55 MHz
+      txFrequency: 448.55 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch149
+      name: 443.6500 W7ACS
+      rxFrequency: 443.65 MHz
+      txFrequency: 448.65 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch150
+      name: 443.7750 KG7CM
+      rxFrequency: 443.775 MHz
+      txFrequency: 448.775 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch151
+      name: 444.2250 KC7LFW
+      rxFrequency: 444.225 MHz
+      txFrequency: 449.225 MHz
+      rxOnly: false
+      txTone: {ctcss: 123.0 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch152
+      name: 444.3750 AJ7JA
+      rxFrequency: 444.375 MHz
+      txFrequency: 449.375 MHz
+      rxOnly: false
+      txTone: {ctcss: 88.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch153
+      name: 444.4250 WW7SEA
+      rxFrequency: 444.425 MHz
+      txFrequency: 449.425 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch154
+      name: 444.5500 WW7SEA
+      rxFrequency: 444.55 MHz
+      txFrequency: 449.55 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch155
+      name: 444.7000 WW7SEA
+      rxFrequency: 444.7 MHz
+      txFrequency: 449.7 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch156
+      name: 444.7750 K7IDS
+      rxFrequency: 444.775 MHz
+      txFrequency: 449.775 MHz
+      rxOnly: false
+      txTone: {ctcss: 173.8 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch157
+      name: 444.8250 W7SRZ
+      rxFrequency: 444.825 MHz
+      txFrequency: 449.825 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch158
+      name: GMRS 1
+      rxFrequency: 462.55 MHz
+      txFrequency: 467.55 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch159
+      name: GMRS 2
+      rxFrequency: 462.575 MHz
+      txFrequency: 467.575 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch160
+      name: GMRS 3
+      rxFrequency: 462.600 MHz
+      txFrequency: 467.600 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch161
+      name: GMRS 4
+      rxFrequency: 462.625 MHz
+      txFrequency: 467.625 MHz
+      rxOnly: false
+      txTone: {ctcss: 100.0 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch162
+      name: GMRS 5
+      rxFrequency: 462.650 MHz
+      txFrequency: 467.650 MHz
+      rxOnly: false
+      txTone: {ctcss: 100.0 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch163
+      name: GMRS 6
+      rxFrequency: 462.675 MHz
+      txFrequency: 467.675 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch164
+      name: GMRS 7
+      rxFrequency: 462.700 MHz
+      txFrequency: 467.700 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch165
+      name: GMRS 8
+      rxFrequency: 462.725 MHz
+      txFrequency: 467.725 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch166
+      name: 145.1100 KC7SAR
+      rxFrequency: 145.11 MHz
+      txFrequency: 144.51 MHz
+      rxOnly: false
+      txTone: {ctcss: 123.0 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch167
+      name: 145.2100 W7DK
+      rxFrequency: 145.21 MHz
+      txFrequency: 144.61 MHz
+      rxOnly: false
+      txTone: {ctcss: 141.3 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch168
+      name: 145.3100 KC7IYE
+      rxFrequency: 145.31 MHz
+      txFrequency: 144.71 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch169
+      name: 145.3300 K7NWS
+      rxFrequency: 145.33 MHz
+      txFrequency: 144.73 MHz
+      rxOnly: false
+      txTone: {ctcss: 179.9 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch170
+      name: 145.3500 W7ZLJ
+      rxFrequency: 145.35 MHz
+      txFrequency: 144.75 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch171
+      name: 145.4700 K7CPR
+      rxFrequency: 145.47 MHz
+      txFrequency: 144.87 MHz
+      rxOnly: false
+      txTone: {ctcss: 100.0 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch172
+      name: 145.4900 K7LWH
+      rxFrequency: 145.49 MHz
+      txFrequency: 144.89 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch173
+      name: 146.6200 WW7RA
+      rxFrequency: 146.62 MHz
+      txFrequency: 146.02 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch174
+      name: 146.6600 NC7GT
+      rxFrequency: 146.66 MHz
+      txFrequency: 146.06 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch175
+      name: 146.7800 N7EBB
+      rxFrequency: 146.78 MHz
+      txFrequency: 146.18 MHz
+      rxOnly: false
+      txTone: {ctcss: 156.7 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch176
+      name: 146.8200 K7LED
+      rxFrequency: 146.82 MHz
+      txFrequency: 146.22 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch177
+      name: 146.9000 W7SRZ
+      rxFrequency: 146.9 MHz
+      txFrequency: 146.3 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch178
+      name: 146.9200 WB7VYA
+      rxFrequency: 146.92 MHz
+      txFrequency: 146.32 MHz
+      rxOnly: false
+      txTone: {ctcss: 123.0 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch179
+      name: 146.9600 WW7PSR
+      rxFrequency: 146.96 MHz
+      txFrequency: 146.36 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch180
+      name: 147.0000 W7DX
+      rxFrequency: 147 MHz
+      txFrequency: 146.4 MHz
+      rxOnly: false
+      txTone: {ctcss: 103.5 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch181
+      name: 147.1600 W7MIR
+      rxFrequency: 147.16 MHz
+      txFrequency: 147.76 MHz
+      rxOnly: false
+      txTone: {ctcss: 146.2 Hz}
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch182
+      name: 147.4375 KF7VUR
+      rxFrequency: 147.4375 MHz
+      txFrequency: 146.4375 MHz
+      rxOnly: false
+      bandwidth: Wide
+      power: High
+  - dmr:
+      id: ch183
+      name: SEC TS1
+      rxFrequency: 442.025 MHz
+      txFrequency: 447.025 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl58
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch184
+      name: SEC TS2
+      rxFrequency: 442.025 MHz
+      txFrequency: 447.025 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl66
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch185
+      name: SHL TS1
+      rxFrequency: 147.025 MHz
+      txFrequency: 147.625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch186
+      name: SHL TS2
+      rxFrequency: 147.025 MHz
+      txFrequency: 147.625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 2
+      timeSlot: TS2
+      groupList: gl67
+      contact: tg2
+      power: High
+  - fm:
+      id: ch187
+      name: FM 146.52
+      rxFrequency: 146.52 MHz
+      txFrequency: 146.52 MHz
+      rxOnly: false
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch188
+      name: FM 223.5
+      rxFrequency: 223.5 MHz
+      txFrequency: 223.5 MHz
+      rxOnly: false
+      bandwidth: Wide
+      power: High
+  - fm:
+      id: ch189
+      name: FM 446.000
+      rxFrequency: 446 MHz
+      txFrequency: 446 MHz
+      rxOnly: false
+      bandwidth: Wide
+      power: High
+  - dmr:
+      id: ch190
+      name: SRv TS1
+      rxFrequency: 147.4625 MHz
+      txFrequency: 146.4625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch191
+      name: SRv TS2
+      rxFrequency: 147.4625 MHz
+      txFrequency: 146.4625 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl68
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch192
+      name: SKU TS1
+      rxFrequency: 444.125 MHz
+      txFrequency: 449.125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch193
+      name: SKU TS2
+      rxFrequency: 444.125 MHz
+      txFrequency: 449.125 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl69
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch194
+      name: SPL TS1
+      rxFrequency: 444.15 MHz
+      txFrequency: 449.15 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch195
+      name: SPL TS2
+      rxFrequency: 444.15 MHz
+      txFrequency: 449.15 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl70
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch196
+      name: SUL TS1
+      rxFrequency: 444.4 MHz
+      txFrequency: 449.4 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl71
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch197
+      name: SUL TS2
+      rxFrequency: 444.4 MHz
+      txFrequency: 449.4 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl72
+      contact: tg18
+      power: High
+  - dmr:
+      id: ch198
+      name: TB2 TS1
+      rxFrequency: 223.8000 MHz
+      txFrequency: 222.2000 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch199
+      name: TB2 TS2
+      rxFrequency: 223.8000 MHz
+      txFrequency: 222.2000 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl73
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch200
+      name: TBU TS1
+      rxFrequency: 441.35 MHz
+      txFrequency: 446.35 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch201
+      name: TBU TS2
+      rxFrequency: 441.35 MHz
+      txFrequency: 446.35 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl74
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch202
+      name: TBV TS1
+      rxFrequency: 146.4375 MHz
+      txFrequency: 147.4375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl35
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch203
+      name: TBV TS2
+      rxFrequency: 146.4375 MHz
+      txFrequency: 147.4375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl75
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch204
+      name: TAR TS1
+      rxFrequency: 440.725 MHz
+      txFrequency: 445.725 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch205
+      name: TAR TS2
+      rxFrequency: 440.725 MHz
+      txFrequency: 445.725 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl76
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch206
+      name: THS TS1
+      rxFrequency: 443.1 MHz
+      txFrequency: 448.1 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch207
+      name: THS TS2
+      rxFrequency: 443.1 MHz
+      txFrequency: 448.1 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl14
+      contact: tg1
+      power: High
+  - dmr:
+      id: ch208
+      name: TRU TS1
+      rxFrequency: 440.7375 MHz
+      txFrequency: 445.7375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl11
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch209
+      name: TRU TS2
+      rxFrequency: 440.7375 MHz
+      txFrequency: 445.7375 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl77
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch210
+      name: TRV TS1
+      rxFrequency: 146.425 MHz
+      txFrequency: 147.425 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl11
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch211
+      name: TRV TS2
+      rxFrequency: 146.425 MHz
+      txFrequency: 147.425 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl78
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch212
+      name: TFM TS1
+      rxFrequency: 443.250 MHz
+      txFrequency: 448.250 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch213
+      name: TFM TS2
+      rxFrequency: 443.250 MHz
+      txFrequency: 448.250 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl15
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch214
+      name: TLE TS1
+      rxFrequency: 442.3500 MHz
+      txFrequency: 447.3500 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl1
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch215
+      name: TLE TS2
+      rxFrequency: 442.3500 MHz
+      txFrequency: 447.3500 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl79
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch216
+      name: TLW TS1
+      rxFrequency: 444.1 MHz
+      txFrequency: 449.1 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl58
+      contact: tg10
+      power: High
+  - dmr:
+      id: ch217
+      name: TLW TS2
+      rxFrequency: 444.1 MHz
+      txFrequency: 449.1 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl66
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch218
+      name: BCM TS1
+      rxFrequency: 444.25 MHz
+      txFrequency: 449.25 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl13
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch219
+      name: BCM TS2
+      rxFrequency: 444.25 MHz
+      txFrequency: 449.25 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl80
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch220
+      name: WEN TS1
+      rxFrequency: 443.75 MHz
+      txFrequency: 448.75 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch221
+      name: WEN TS2
+      rxFrequency: 443.75 MHz
+      txFrequency: 448.75 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl81
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch222
+      name: WRZ TS1
+      rxFrequency: 145.125 MHz
+      txFrequency: 147.925 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 3
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch223
+      name: WRZ TS2
+      rxFrequency: 145.125 MHz
+      txFrequency: 147.925 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 3
+      timeSlot: TS2
+      groupList: gl82
+      contact: tg2
+      power: High
+  - dmr:
+      id: ch224
+      name: YAK TS1
+      rxFrequency: 147.12 MHz
+      txFrequency: 147.72 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS1
+      groupList: gl23
+      contact: tg4
+      power: High
+  - dmr:
+      id: ch225
+      name: YAK TS2
+      rxFrequency: 147.12 MHz
+      txFrequency: 147.72 MHz
+      rxOnly: false
+      admit: ColorCode
+      colorCode: 1
+      timeSlot: TS2
+      groupList: gl83
+      contact: tg2
+      power: High
+zones:
+  - id: zone1
+    name: APRS - Analog
+    A: [ch1, ch2, ch3]
+  - id: zone2
+    name: Ariel/Ariel VHF
+    A: [ch4, ch5]
+  - id: zone3
+    name: "BC:MM Dplx Alpha"
+    A: [ch6, ch7]
+  - id: zone4
+    name: "BC:MM SSlt Bravo"
+    A: [ch8, ch9]
+  - id: zone5
+    name: "BC:Nanaimo"
+    A: [ch10, ch11]
+  - id: zone6
+    name: "BC:NewWstmnstr"
+    A: [ch12, ch13]
+  - id: zone7
+    name: "BC:Squamish"
+    A: [ch14, ch15]
+  - id: zone8
+    name: "BC:UBC"
+    A: [ch16, ch17]
+  - id: zone9
+    name: "BC:Vancouver/Sey"
+    A: [ch18, ch19]
+  - id: zone10
+    name: "BC:VictoriaUHF"
+    A: [ch20, ch21]
+  - id: zone11
+    name: "BC:VictoriaVHF"
+    A: [ch22, ch23]
+  - id: zone12
+    name: "BC:Whisler/Black"
+    A: [ch24, ch25]
+  - id: zone13
+    name: Bellevu/CougarU
+    A: [ch26, ch27]
+  - id: zone14
+    name: Bellevu/CougarV
+    A: [ch28, ch29]
+  - id: zone15
+    name: Bellingham UHF
+    A: [ch30, ch31]
+  - id: zone16
+    name: Bellingham VHF
+    A: [ch32, ch33]
+  - id: zone17
+    name: Bend/Powell
+    A: [ch34, ch35]
+  - id: zone18
+    name: Biggs/Juniper Pt
+    A: [ch36, ch37]
+  - id: zone19
+    name: Bordmn/GolG
+    A: [ch38, ch39]
+  - id: zone20
+    name: BrushPr/ClrkRng
+    A: [ch40, ch41]
+  - id: zone21
+    name: "CA:Blue Ridge"
+    A: [ch42, ch43]
+  - id: zone22
+    name: "CA:Wrightwd"
+    A: [ch44, ch45]
+  - id: zone23
+    name: Cascad Lock/Hill
+    A: [ch46, ch47]
+  - id: zone24
+    name: CdA Metro
+    A: [ch48, ch49]
+  - id: zone25
+    name: Chehalis/BawFaw
+    A: [ch50, ch51]
+  - id: zone26
+    name: Coeur d Alene
+    A: [ch52, ch53]
+  - id: zone27
+    name: Corbett/Lookout
+    A: [ch54, ch55]
+  - id: zone28
+    name: Cosmop/Cosmop
+    A: [ch56, ch57]
+  - id: zone29
+    name: Dallas/CityV
+    A: [ch58, ch59]
+  - id: zone30
+    name: Ellens/SunE VHF
+    A: [ch60, ch61]
+  - id: zone31
+    name: Ephrata/Beasley
+    A: [ch62, ch63]
+  - id: zone32
+    name: Gresham/Hospital
+    A: [ch64, ch65]
+  - id: zone33
+    name: Hillsboro/Saddle
+    A: [ch66, ch67]
+  - id: zone34
+    name: HoodRiver/Burd
+    A: [ch68, ch69]
+  - id: zone35
+    name: HoodRiver/MtDef
+    A: [ch70, ch71]
+  - id: zone36
+    name: Lewiston ID
+    A: [ch72, ch73]
+  - id: zone37
+    name: Longview/Rainier
+    A: [ch74, ch75]
+  - id: zone38
+    name: Manzanita
+    A: [ch76, ch77]
+  - id: zone39
+    name: MM/Bridget 430
+    A: [ch78, ch79]
+  - id: zone40
+    name: MM/Demi 2Slot
+    A: [ch80, ch81]
+  - id: zone41
+    name: MM/Otis 430
+    A: [ch82, ch83]
+  - id: zone42
+    name: MM/Peter 430
+    A: [ch84, ch85]
+  - id: zone43
+    name: MM/RexX 2Slot
+    A: [ch86, ch87]
+  - id: zone44
+    name: MM/Suzy 430
+    A: [ch88, ch89]
+  - id: zone45
+    name: MM/Ted 2Slot
+    A: [ch90, ch91]
+  - id: zone46
+    name: MM/Wes 430
+    A: [ch92, ch93]
+  - id: zone47
+    name: MtHood/GvmtCamp
+    A: [ch94, ch95]
+  - id: zone48
+    name: NaneumRdgU
+    A: [ch96, ch97]
+  - id: zone49
+    name: NaneumRdgV
+    A: [ch98, ch99]
+  - id: zone50
+    name: Ocean Shores
+    A: [ch100, ch101]
+  - id: zone51
+    name: Palouse/Kamiak U
+    A: [ch102, ch103]
+  - id: zone52
+    name: Palouse/Kamiak V
+    A: [ch104, ch105]
+  - id: zone53
+    name: Pine Hollow
+    A: [ch106, ch107]
+  - id: zone54
+    name: Portland/MtScott
+    A: [ch108, ch109]
+  - id: zone55
+    name: Portland/PPMC
+    A: [ch110, ch111]
+  - id: zone56
+    name: Portland/Sylvan
+    A: [ch112, ch113]
+  - id: zone57
+    name: Prineville/Griz
+    A: [ch114, ch115]
+  - id: zone58
+    name: Prineville/Town
+    A: [ch116, ch117]
+  - id: zone59
+    name: Prosser/HrsHvn
+    A: [ch118, ch119]
+  - id: zone60
+    name: Pullman/Pullman
+    A: [ch120, ch121]
+  - id: zone61
+    name: RavensRoost U
+    A: [ch122, ch123]
+  - id: zone62
+    name: RavensRoost V
+    A: [ch124, ch125]
+  - id: zone63
+    name: SaintJoe/Baldy
+    A: [ch126, ch127]
+  - id: zone64
+    name: Salem/Popcorn
+    A: [ch128, ch129]
+  - id: zone65
+    name: Salem/Prospect
+    A: [ch130, ch131]
+  - id: zone66
+    name: Sea Museum
+    A: [ch132, ch133]
+  - id: zone67
+    name: Sea W Tiger2 U
+    A: [ch134, ch135]
+  - id: zone68
+    name: Sea W Tiger2 V
+    A: [ch136, ch137]
+  - id: zone69
+    name: Sea/Analog UHF
+    A: [ch138, ch139, ch140, ch141, ch142, ch143, ch144, ch145, ch146, ch147, ch148, ch149, ch150, ch151, ch152, ch153, ch154, ch155, ch156, ch157, ch158, ch159, ch160, ch161, ch162, ch163, ch164, ch165]
+  - id: zone70
+    name: Sea/Analog VHF
+    A: [ch166, ch167, ch168, ch169, ch170, ch171, ch172, ch173, ch174, ch175, ch176, ch177, ch178, ch179, ch180, ch181, ch182]
+  - id: zone71
+    name: Seattle/Cap Hill
+    A: [ch183, ch184]
+  - id: zone72
+    name: Shelton/SpncrLk
+    A: [ch185, ch186]
+  - id: zone73
+    name: Simplex
+    A: [ch187, ch188, ch189]
+  - id: zone74
+    name: SpknVly/RdgcrstV
+    A: [ch190, ch191]
+  - id: zone75
+    name: Spokane/Krell U
+    A: [ch192, ch193]
+  - id: zone76
+    name: Spokane/Lkout U
+    A: [ch194, ch195]
+  - id: zone77
+    name: Sultan/Haystack
+    A: [ch196, ch197]
+  - id: zone78
+    name: Tacoma/Baldi 2
+    A: [ch198, ch199]
+  - id: zone79
+    name: Tacoma/Baldi U
+    A: [ch200, ch201]
+  - id: zone80
+    name: Tacoma/Baldi V
+    A: [ch202, ch203]
+  - id: zone81
+    name: Tacoma/Ruston
+    A: [ch204, ch205]
+  - id: zone82
+    name: TheDall/StackrBu
+    A: [ch206, ch207]
+  - id: zone83
+    name: Tri-Citi/JOJ UHF
+    A: [ch208, ch209]
+  - id: zone84
+    name: Tri-Citi/JOJ VHF
+    A: [ch210, ch211]
+  - id: zone85
+    name: TroutLk/FltpMtn
+    A: [ch212, ch213]
+  - id: zone86
+    name: Tulalip/TulalipE
+    A: [ch214, ch215]
+  - id: zone87
+    name: Tulalip/TulalipW
+    A: [ch216, ch217]
+  - id: zone88
+    name: Victoria/Mt McDo
+    A: [ch218, ch219]
+  - id: zone89
+    name: Wenatchee/LoBdgr
+    A: [ch220, ch221]
+  - id: zone90
+    name: Winthrop/Rendez
+    A: [ch222, ch223]
+  - id: zone91
+    name: Yakima/Elephant
+    A: [ch224, ch225]

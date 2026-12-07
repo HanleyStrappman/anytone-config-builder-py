@@ -14,6 +14,10 @@ const REQUIRED = ["analog", "digital_others", "digital_repeaters", "talkgroups"]
 const OPTIONAL = ["am_air"];
 const ROLES = REQUIRED.concat(OPTIONAL);
 
+// The built-in qdmr codeplug, which doesn't use digital-others or airband.
+const QDMR_FORMAT = "qdmr";
+const QDMR_REQUIRED = ["analog", "digital_repeaters", "talkgroups"];
+
 // Keep in step with MAX_INPUT_FILE_BYTES in builder.py, which is the limit that
 // actually applies -- this one only saves reading a file the builder will refuse
 // anyway, and saves it landing in the wasm heap on the way.
@@ -45,8 +49,21 @@ function setStatus(text, kind) {
     node.className = "status" + (kind ? " status-" + kind : "");
 }
 
+function isQdmr() {
+    return el("cps_format").value === QDMR_FORMAT;
+}
+
 function missingInputs() {
-    return REQUIRED.filter((role) => chosen[role] === null);
+    return (isQdmr() ? QDMR_REQUIRED : REQUIRED).filter((role) => chosen[role] === null);
+}
+
+// Marks the inputs the chosen format doesn't use.
+function showFormatInputs() {
+    const qdmr = isQdmr();
+    const others = el("req-digital_others");
+    others.textContent = qdmr ? "not used by qdmr" : "required";
+    others.className = qdmr ? "opt" : "req";
+    el("note-am_air-qdmr").hidden = !qdmr;
 }
 
 function refreshBuildButton() {
@@ -160,9 +177,8 @@ function showResult(result) {
     // reported there and then truncated, and the run carries on and exits 0.
     // So the notices are shown, but not as a failure.
     const noticed = Boolean(result.stderr && result.stderr.trim());
-    heading.textContent = noticed
-        ? `Built ${result.files.length} files, with notices`
-        : `Built ${result.files.length} files`;
+    const built = `Built ${result.files.length} file${result.files.length === 1 ? "" : "s"}`;
+    heading.textContent = noticed ? `${built}, with notices` : built;
     heading.className = "outcome outcome-ok";
     results.appendChild(heading);
 
@@ -177,12 +193,13 @@ function showResult(result) {
     });
     results.appendChild(list);
 
-    downloadURL = URL.createObjectURL(new Blob([result.zip], { type: "application/zip" }));
+    downloadURL = URL.createObjectURL(
+        new Blob([result.download], { type: result.download_type }));
     const link = document.createElement("a");
     link.className = "download";
     link.href = downloadURL;
-    link.download = `codeplug-format${options().cps_format}.zip`;
-    link.textContent = "Download .zip";
+    link.download = result.download_name;
+    link.textContent = "Download " + result.download_name;
     results.appendChild(link);
 
     const notices = streamBlock(
@@ -290,6 +307,7 @@ function showFormats(report) {
         : names.includes(DEFAULT_FORMAT) ? DEFAULT_FORMAT
         : names[0];
     select.disabled = report.formats.length === 0;
+    showFormatInputs();
 
     // A format file that will not parse leaves the menu standing on whatever
     // shipped, so the visitor can still build while they fix it.
@@ -432,6 +450,10 @@ async function start() {
         });
     });
 
+    el("cps_format").addEventListener("change", () => {
+        showFormatInputs();
+        refreshAndAnnounce();
+    });
     el("build").addEventListener("click", startBuild);
     el("examples").addEventListener("click", loadExamples);
 

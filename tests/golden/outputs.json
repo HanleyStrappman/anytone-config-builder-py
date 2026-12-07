@@ -1558,5 +1558,222 @@
       "zones.csv": "6999f3f3b94ea4f3d620ad9a51b4a308a319ce4ae8937e915da1a150bfcc01f5"
     },
     "output": "WARNING: Scanlist 'Audio Test 2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'BC 1' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Cascades 1' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Idaho 1' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Local 1' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Metro 2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Montana 2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'N.America 2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Oregon 1' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Parrot 1' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'PNW 1' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'PNW 2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'PNW Rgnl 2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'TAC 1-2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'TAC 2-2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'TAC 3-2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'TAC 310-2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'USA 2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Washington 1' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nWARNING: Scanlist 'Washington 2' has more than 50 channels. It has been truncated to the first 50 channels to keep the CPS software happy.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.airband": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "7dbf383c6086057ba2dc229f2bd0444bc8b0d83c4ba7d4e7b6c71c1220f71546"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug doesn't use the airband file, so '<fixtures>/airband.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.off.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "c474907fc12e5990a29ea11f2a82935d63effaf7bd90075bbfc02c1419ebd99f"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.off.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "b4583cc1aabddd4ec5cd488613a798e6944e0e4ea45c5f03664608176e8ec5ee"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.prefix-forced.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "82794c305dcb8a603f449a288246776fe70bdda4d7253d3a37b774a83c1ac599"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.prefix-forced.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "7dbf383c6086057ba2dc229f2bd0444bc8b0d83c4ba7d4e7b6c71c1220f71546"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.prefix.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "82794c305dcb8a603f449a288246776fe70bdda4d7253d3a37b774a83c1ac599"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.prefix.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "7dbf383c6086057ba2dc229f2bd0444bc8b0d83c4ba7d4e7b6c71c1220f71546"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.suffix-forced.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "0e44a7431f782632146870d5282094c2337141ce172038f1cf235233abe37e8b"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.suffix-forced.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "d325ad1324a3267127aa223ca27a867451bc60fc2488442e3ca244be676e482b"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.suffix.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "0e44a7431f782632146870d5282094c2337141ce172038f1cf235233abe37e8b"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.alpha.suffix.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "d325ad1324a3267127aa223ca27a867451bc60fc2488442e3ca244be676e482b"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.off.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "f8897cb4770c19a532f109a0a2244ef89fa76909fbc70ec0bd662cd445619103"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.off.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "19ae6ffc3fc5629802efc318f3fc7657525896c94a022becb18e558d2bb5a43f"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.prefix-forced.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "93b801bf0ee43363d24f4a2f4c89984a3d11b7afff6ab447ba4a38bbf88dd562"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.prefix-forced.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "b2d3c92c43e4f3bebccd7738feb5bd62306051f2e71a9de0c79f3402719a4d01"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.prefix.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "93b801bf0ee43363d24f4a2f4c89984a3d11b7afff6ab447ba4a38bbf88dd562"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.prefix.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "b2d3c92c43e4f3bebccd7738feb5bd62306051f2e71a9de0c79f3402719a4d01"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.suffix-forced.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "b8cf747ed472300e11fa2a3f9ce090d18aa839bc2d2649a42ec22d4feff4c9fe"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.suffix-forced.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "23f851a4bec698cc5d70b26aa606ad05ce1515e1b1594f681402f02e7da31caa"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.suffix.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "b8cf747ed472300e11fa2a3f9ce090d18aa839bc2d2649a42ec22d4feff4c9fe"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.analog-first.suffix.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "23f851a4bec698cc5d70b26aa606ad05ce1515e1b1594f681402f02e7da31caa"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.off.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "e370b49548b53e79f7c58c8b8baab30bf10ac6470b21e27cbca5a7a56f0558d4"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.off.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "518b08d3350a3ed2f599f682d0ef2ef92a2207df13f3bbd005a519cf89143684"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.prefix-forced.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "58258d12e043d7d7493f6907abbdd644382d8d6b2289556ed8312c753dc67d51"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.prefix-forced.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "5c15937465e8d6fc188de9d936c18157480ca2053d6ccdcfe80896fb78a23f24"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.prefix.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "58258d12e043d7d7493f6907abbdd644382d8d6b2289556ed8312c753dc67d51"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.prefix.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "5c15937465e8d6fc188de9d936c18157480ca2053d6ccdcfe80896fb78a23f24"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.suffix-forced.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "e0d858198bfcf8d3252bc06da19e867e60676c401bf19553cbc29956c7b22759"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.suffix-forced.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "32777ea751d8376d8fae8f59181c543eaea63d858cf59e8bdb25744e5fc1a0f9"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.suffix.always": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "e0d858198bfcf8d3252bc06da19e867e60676c401bf19553cbc29956c7b22759"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
+  },
+  "qdmr.repeaters-first.suffix.same-color-code": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "32777ea751d8376d8fae8f59181c543eaea63d858cf59e8bdb25744e5fc1a0f9"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<repo>/Digital-Others__PNW-Community-200926.csv' has been ignored.\nWARNING: The qdmr codeplug has 91 zones, but RadioFoundry holds 68. Delete 23 in the RadioFoundry editor before writing to the radio.\nWARNING: The qdmr codeplug has 83 group lists, but RadioFoundry holds 76. Delete 7 in the RadioFoundry editor before writing to the radio.\nERROR: Invalid Zone: 'Victoria/Mt McDonld' is more than 16 characters, truncated to 'Victoria/Mt McDo' [On line #84 of Digital-Repeater file.]\n"
   }
 }

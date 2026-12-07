@@ -25,7 +25,7 @@
 #
 #     JS  writes the CSVs to input_path(<role>)
 #     JS  calls  build(<options as JSON>)  ->  <result as JSON>
-#     JS  reads the zip back from the "zip_path" the result names
+#     JS  reads the download back from the "download_path" the result names
 #
 #     JS  writes a CPS format's files to staging_path(<file name>)
 #     JS  calls  add_format(<those file names as JSON>)  ->  <formats, as JSON>
@@ -41,7 +41,8 @@ import traceback
 import zipfile
 
 from anytone_config_builder import __version__
-from anytone_config_builder.builder import (MAX_INPUT_FILE_BYTES, ConfigError, cli,
+from anytone_config_builder.builder import (MAX_INPUT_FILE_BYTES, QDMR_FILE,
+                                            QDMR_FORMAT, ConfigError, cli,
                                             load_formats)
 
 IN_DIRECTORY = "/work/in"
@@ -81,6 +82,9 @@ INPUT_OPTIONS = {
 }
 
 REQUIRED_INPUTS = ("analog", "digital_others", "digital_repeaters", "talkgroups")
+
+# The qdmr codeplug doesn't use digital-others.
+QDMR_REQUIRED_INPUTS = ("analog", "digital_repeaters", "talkgroups")
 
 # The only two file names a visitor may add to CONFIG_DIRECTORY, and the shape of
 # the name between them.  Anything else is refused: this is the one place the page
@@ -253,6 +257,11 @@ def _normalise(path):
         handle.write(text)
 
 
+def _list_outputs():
+    return [{"name": name, "size": os.path.getsize(f"{OUT_DIRECTORY}/{name}")}
+            for name in sorted(os.listdir(OUT_DIRECTORY))]
+
+
 def _zip_outputs():
     """Zip everything the builder wrote, and say what went in.
 
@@ -281,9 +290,7 @@ def _zip_outputs():
     with open(ZIP_PATH, "wb") as handle:
         handle.write(buffer.getvalue())
 
-    return [{"name": name,
-             "size": os.path.getsize(f"{OUT_DIRECTORY}/{name}")}
-            for name in names]
+    return _list_outputs()
 
 
 def _result(ok, **fields):
@@ -301,7 +308,9 @@ def build(options_json):
     options = json.loads(options_json)
 
     present = [role for role in INPUT_OPTIONS if os.path.exists(input_path(role))]
-    missing = [role for role in REQUIRED_INPUTS if role not in present]
+    required = (QDMR_REQUIRED_INPUTS if options["cps_format"] == QDMR_FORMAT
+                else REQUIRED_INPUTS)
+    missing = [role for role in required if role not in present]
     if missing:
         return _result(False, stdout="", stderr="",
                        error="Missing required input files: " + ", ".join(missing))
@@ -359,5 +368,13 @@ def build(options_json):
         return _result(False, stdout=stdout.getvalue(), stderr=stderr.getvalue(),
                        exit_code=exit_code, crash=crash)
 
+    if options["cps_format"] == QDMR_FORMAT:
+        return _result(True, stdout=stdout.getvalue(), stderr=stderr.getvalue(),
+                       exit_code=exit_code, files=_list_outputs(),
+                       download_path=f"{OUT_DIRECTORY}/{QDMR_FILE}",
+                       download_name=QDMR_FILE, download_type="application/yaml")
+
     return _result(True, stdout=stdout.getvalue(), stderr=stderr.getvalue(),
-                   exit_code=exit_code, files=_zip_outputs(), zip_path=ZIP_PATH)
+                   exit_code=exit_code, files=_zip_outputs(), download_path=ZIP_PATH,
+                   download_name=f"codeplug-format{options['cps_format']}.zip",
+                   download_type="application/zip")

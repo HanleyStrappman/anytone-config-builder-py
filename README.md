@@ -4,7 +4,9 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE.md)
 
 Builds the four channel, zone, scanlist and talkgroup files that the Anytone CPS
-imports, from four readable CSV inputs you can keep under version control.
+imports, from four readable CSV inputs you can keep under version control. From
+the same inputs it can also build a qdmr codeplug for the RadioFoundry editor
+and a DM-32UV; see [The qdmr codeplug](#the-qdmr-codeplug).
 
 **<https://hanleystrappman.github.io/anytone-config-builder-py/>** — nothing to
 install, no account, no upload. Your CSVs stay on your machine; there is no
@@ -105,16 +107,16 @@ ERROR: Invalid Power Level: 'Massive' is not one of: Low, Mid, High, Turbo [On l
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `--analog-csv` | *required* | Analog channels. |
-| `--digital-others-csv` | *required* | One-off DMR channels. |
+| `--digital-others-csv` | *required* | One-off DMR channels. Not used by `qdmr`, which doesn't require it. |
 | `--digital-repeaters-csv` | *required* | The repeater × talkgroup matrix. |
 | `--talkgroups-csv` | *required* | Talkgroup names and IDs. |
-| `--am-air-csv` | *optional* | AM airband channels. Only format `3` reads the result. |
+| `--am-air-csv` | *optional* | AM airband channels. Only format `3` reads the result; `qdmr` doesn't use it. |
 | `--output-directory` | *required* | Where the output files are written. Must exist. |
 | `--config` | *packaged* | A directory of extra CPS formats, read on top of the ones that ship. |
 | `--sorting` | `alpha` | `alpha`, `repeaters-first`, or `analog-first`. |
 | `--nicknames` | `prefix` | `off`, `prefix`, `suffix`, `prefix-forced`, `suffix-forced`. |
 | `--hotspot-tx-permit` | `same-color-code` | `same-color-code` or `always`. |
-| `--cps-format` | `1` | Which CPS layout to write. `0` through `4` ship; `--config` can add more. |
+| `--cps-format` | `1` | Which output format to write: a CPS layout, `0` through `4` shipped and more added with `--config`, or `qdmr`. |
 
 `--sorting` controls zone order: `alpha` sorts every zone by name, while
 `repeaters-first` and `analog-first` put the repeater zones before or after the
@@ -122,6 +124,11 @@ analog and digital-other ones.
 
 `--hotspot-tx-permit=always` sets TX Permit to `Always` on channels whose RX and
 TX frequencies match, which is what a hotspot wants.
+
+### Output formats
+
+`--cps-format` names the output format: one of the CPS formats below, or the
+[qdmr codeplug](#the-qdmr-codeplug).
 
 ### CPS formats
 
@@ -191,6 +198,41 @@ If an import is rejected or lands values in the wrong fields, try another
 format rather than assuming your radio's name picks it — export a codeplug from
 your own CPS and compare its headers against the four generated files.
 
+### The qdmr codeplug
+
+`--cps-format=qdmr` is not a CPS layout. It writes one file, `codeplug.yaml`: a
+qdmr 0.15.1 codeplug for the [RadioFoundry](https://radiofoundry.org) Codeplug
+Editor, which imports it into a DM-32UV running RadioFoundry firmware. It is
+built from the analog, digital-repeaters and talkgroups files:
+
+- Each analog row is an FM channel, with a zone for each `Zone` value.
+- Each repeater is a zone of one DMR channel per timeslot that carries a
+  talkgroup, named `ARA TS1`, `ARA TS2` and so on. `--nicknames` picks prefix or
+  suffix; with `off`, or no nickname, the zone name is cut to fit. The channel
+  listens to a group list of that timeslot's talkgroups and transmits on the
+  first of them; pick another talk target on the radio.
+- Repeaters carrying the same talkgroups on a timeslot share a group list.
+- The contacts are the talkgroups some channel uses.
+
+Some things are left for the editor:
+
+- **Digital-others and airband are not used.** `--digital-others-csv` is not
+  required; give it, or `--am-air-csv`, and the build warns that it was
+  ignored.
+- **No scan lists.** Build your own.
+- **No Radio ID.** Add yours, from [RadioID.net](https://radioid.net), in the
+  RadioFoundry editor or qdmr before writing to the radio.
+- **No radio settings.** Set them in the RadioFoundry editor or qdmr.
+
+RadioFoundry holds 1,024 channels, 1,024 contacts, 68 zones of 80 channels and
+76 group lists of 32 talkgroups. Over any of these, the build still writes
+everything, and warns with the count; delete what you don't want in the editor.
+The full PNW set is over on zones (91) and group lists (83).
+
+Channels outside the DM-32UV's bands are written as given. In the PNW set, the
+analog channel `FM 223.5` and the repeater `Tacoma/Baldi 2` are 220 MHz, which
+the DM-32UV doesn't have; delete them in the editor.
+
 ### Adding a CPS format
 
 A format is not a list in the code — it is a file. Every
@@ -200,6 +242,9 @@ whatever stands where `<name>` is, and that one file is usually the whole of it:
 ```text
 channel-defaults-D578UV.csv     ->  --cps-format=D578UV
 ```
+
+`qdmr` is taken by the [qdmr codeplug](#the-qdmr-codeplug), so a
+`channel-defaults-qdmr.csv` is an error.
 
 The file gives the value for every CPS field the inputs do not mention, one row
 per column, holding the column number, the heading your CPS gives it, and the
@@ -350,7 +395,9 @@ both.
 
 ## Output
 
-Four files, ready to import — plus two more when `--am-air-csv` is given. The
+For the CPS formats, four files, ready to import — plus two more when
+`--am-air-csv` is given. (The qdmr codeplug is the one `codeplug.yaml`; see
+[The qdmr codeplug](#the-qdmr-codeplug).) The
 names below are what formats `0` to `2` and `4` write; format `3` writes the same four as
 `Channel.CSV`, `DMRZones.CSV`, `ScanList.CSV` and `DMRTalkGroups.CSV`.
 
@@ -374,7 +421,8 @@ How many of each thing the radio itself holds is a different matter, and going
 over one is an error rather than something to truncate: the CPS would refuse
 the import anyway, and quietly dropping the four-thousand-and-first channel is
 a worse answer than saying so. The numbers are the AT-D890UV's, applied
-whichever `--cps-format` you build for:
+whichever CPS format you build for (the qdmr codeplug checks RadioFoundry's
+instead, and only warns):
 
 |                  | limit |
 |------------------|-------|
@@ -638,9 +686,9 @@ python3 tests/test_web_equivalence.py
 ```
 
 Golden-file regression tests covering the generated files for all five packaged
-CPS formats across all 30 combinations of `--sorting`, `--nicknames` and
-`--hotspot-tx-permit`, 55 malformed-input cases, 25 command-line cases, and 30
-format-discovery cases. They need nothing installed and run from any directory.
+CPS formats and the qdmr codeplug across all 30 combinations of `--sorting`,
+`--nicknames` and `--hotspot-tx-permit`, 55 malformed-input cases, 25
+command-line cases, and 30 format-discovery cases. They need nothing installed and run from any directory.
 See [tests/README.md](tests/README.md) for how to re-record them after an
 intentional change.
 

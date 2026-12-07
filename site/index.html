@@ -26,7 +26,9 @@
   <p class="lede">
     Builds the channel, zone, scanlist and talkgroup files the Anytone CPS
     imports, from four readable CSV files you can keep under version control.
-    Pick your files, choose a CPS format, and get back a zip of the lot.
+    Pick your files, choose an output format, and get back a zip of the lot
+    &mdash; or, for the qdmr codeplug, one <code>codeplug.yaml</code> for the
+    RadioFoundry editor.
   </p>
   <p class="lede">
     The DMR and analog files are available on the
@@ -53,7 +55,7 @@
   </div>
 
   <div class="field">
-    <label for="file-digital_others">Digital-Others <span class="req">required</span></label>
+    <label for="file-digital_others">Digital-Others <span class="req" id="req-digital_others">required</span></label>
     <input type="file" id="file-digital_others" accept=".csv,text/csv">
     <p class="note">One-off DMR channels &mdash; simplex, hotspots, digital APRS.</p>
     <p class="chosen" id="name-digital_others"></p>
@@ -80,6 +82,8 @@
     <input type="file" id="file-am_air" accept=".csv,text/csv">
     <p class="note">Only CPS format 3 reads the result. Leave this empty and the
       radio keeps whatever airband channels it already has.</p>
+    <p class="note" id="note-am_air-qdmr" hidden>The qdmr codeplug doesn't use
+      this file.</p>
     <p class="chosen" id="name-am_air"></p>
   </div>
 
@@ -90,7 +94,7 @@
   <h2>Options</h2>
 
   <div class="field">
-    <label for="cps_format">CPS format</label>
+    <label for="cps_format">Output format</label>
     <!-- Filled in from the builder once the worker is up: a CPS format is a file
          in the config directory rather than a list kept here, so the only thing
          that knows what formats exist is the builder itself. -->
@@ -103,6 +107,11 @@
       its column headers against the files you get back.</strong> Formats 1 and 2
       differ from column 11 onward, so the wrong choice can import without
       complaint and put every value in the wrong field.
+    </p>
+    <p class="note">
+      <code>qdmr</code> is not a CPS layout: it builds one qdmr codeplug for the
+      RadioFoundry Codeplug Editor and a DM-32UV running RadioFoundry firmware.
+      Add your Radio ID and radio settings in the editor afterwards.
     </p>
 
     <details id="add-format">
