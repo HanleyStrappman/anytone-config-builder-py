@@ -37,14 +37,14 @@ from _golden import (FIXTURES, REPO, build_args, compare, digests, load, report,
 def edit(fname, old, new, count=1):
     def mutate(d):
         path = os.path.join(d, fname)
-        text = open(path).read()
+        text = open(path, encoding="utf-8").read()
         assert old in text, f"{fname}: pattern not found: {old!r}"
-        open(path, "w").write(text.replace(old, new, count))
+        open(path, "w", encoding="utf-8").write(text.replace(old, new, count))
     return mutate
 
 
 def write(fname, content):
-    return lambda d: open(os.path.join(d, fname), "w").write(content)
+    return lambda d: open(os.path.join(d, fname), "w", encoding="utf-8").write(content)
 
 
 def rm(fname):
@@ -90,6 +90,27 @@ def make_repeaters(rows, tgs):
     return "\n".join(out) + "\n"
 
 
+def make_slot_lists(lists):
+    """Repeaters with one talkgroup on each timeslot, so each slot is its own group list."""
+    names = [f"TG{i:04d}" for i in range(1, lists + 1)]
+    out = ["Zone Name,Comment,Power,RX Freq,TX Freq,Color Code," + ",".join(names)]
+    for row in range((lists + 1) // 2):
+        cells = ["-"] * lists
+        cells[2 * row] = "1"
+        if 2 * row + 1 < lists:
+            cells[2 * row + 1] = "2"
+        out.append(f"Zone {row:03d};Z{row:03d},,High,147.4125,146.4125,1," + ",".join(cells))
+    return "\n".join(out) + "\n"
+
+
+def make_analog(count, per_zone=80):
+    out = [ANALOG_HEADER.rstrip("\n")]
+    for n in range(count):
+        out.append(f"AZ{n // per_zone:02d},A{n:04d},25K,High,"
+                   f"{146 + n * 0.005:.3f},{146 + n * 0.005:.3f},Off,Off,Off")
+    return "\n".join(out) + "\n"
+
+
 def make_airband(zones, per_zone):
     out = ["Zone,Channel Name,Frequency"]
     n = 0
@@ -104,6 +125,7 @@ def make_airband(zones, per_zone):
 # Format 3 is the one that actually reads the airband pair, so the airband cases
 # use it and their output is the airband error alone, not a format warning too.
 AIRBAND_ARGS = ["--cps-format=3", "--am-air-csv={case}/airband.csv"]
+QDMR_ARGS = ["--cps-format=qdmr"]
 
 CASES = [
     # ---- header validation ----
@@ -185,6 +207,36 @@ CASES = [
     ("cap-zones-at-limit",  both(write("repeaters.csv", make_repeaters(246, 1)),
                                  write("talkgroups.csv", make_talkgroups(1))), None),
     ("cap-am-zones-at-limit", write("airband.csv", make_airband(16, 2)), AIRBAND_ARGS),
+
+    # ---- qdmr: over a RadioFoundry limit warns and still writes, at the limit is quiet ----
+    # The fixture repeaters add four DMR channels and the fixture analog two zones.
+    ("qdmr-channels",       write("analog.csv", make_analog(1021)), QDMR_ARGS),
+    ("qdmr-channels-at-limit", write("analog.csv", make_analog(1020)), QDMR_ARGS),
+    ("qdmr-contacts",       both(write("repeaters.csv", make_repeaters(1, 1025)),
+                                 write("talkgroups.csv", make_talkgroups(1025))), QDMR_ARGS),
+    ("qdmr-contacts-at-limit", both(write("repeaters.csv", make_repeaters(1, 1024)),
+                                    write("talkgroups.csv", make_talkgroups(1024))), QDMR_ARGS),
+    ("qdmr-zones",          both(write("repeaters.csv", make_repeaters(67, 1)),
+                                 write("talkgroups.csv", make_talkgroups(1))), QDMR_ARGS),
+    ("qdmr-zones-at-limit", both(write("repeaters.csv", make_repeaters(66, 1)),
+                                 write("talkgroups.csv", make_talkgroups(1))), QDMR_ARGS),
+    ("qdmr-group-lists",    both(write("repeaters.csv", make_slot_lists(77)),
+                                 write("talkgroups.csv", make_talkgroups(77))), QDMR_ARGS),
+    ("qdmr-group-lists-at-limit", both(write("repeaters.csv", make_slot_lists(76)),
+                                       write("talkgroups.csv", make_talkgroups(76))), QDMR_ARGS),
+    ("qdmr-zone-size",      write("analog.csv", make_analog(81, per_zone=81)), QDMR_ARGS),
+    ("qdmr-zone-size-at-limit", write("analog.csv", make_analog(80)), QDMR_ARGS),
+    ("qdmr-group-list-size", both(write("repeaters.csv", make_repeaters(1, 33)),
+                                  write("talkgroups.csv", make_talkgroups(33))), QDMR_ARGS),
+    ("qdmr-group-list-size-at-limit", both(write("repeaters.csv", make_repeaters(1, 32)),
+                                           write("talkgroups.csv", make_talkgroups(32))), QDMR_ARGS),
+
+    # ---- qdmr: errors through its own tone and repeater-matrix handling ----
+    ("qdmr-bad-tone",       edit("analog.csv", "Off,D023N,On", "Off,D023X,On"), QDMR_ARGS),
+    ("qdmr-bad-matrix-timeslot", edit("repeaters.csv", REPEATER_ROW,
+                                      "Ariel/Ariel VHF;ARA,,High,147.4125,146.4125,1,3,2,1"), QDMR_ARGS),
+    ("qdmr-unknown-tg-matrix", edit("repeaters.csv", ",Local 1,PNW 2,Parrot 1",
+                                    ",Nowhere 9,PNW 2,Parrot 1"), QDMR_ARGS),
 
     # ---- malformed rows and files: reported, rather than reaching a traceback ----
     # Every reader picks its columns by position, so a row that stops early used

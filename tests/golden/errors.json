@@ -357,6 +357,105 @@
     },
     "output": "ERROR: Input file '<in>/analog.csv' is 12120088 bytes, over the 10MB limit.\n"
   },
+  "qdmr-bad-matrix-timeslot": {
+    "exit": 255,
+    "files": {},
+    "output": "ERROR: Invalid Time Slot: '3' is not one of: 1, 2, - [On line #1 of Digital-Repeater file.]\n"
+  },
+  "qdmr-bad-tone": {
+    "exit": 255,
+    "files": {},
+    "output": "ERROR: Can't write the tone 'D023X' into a qdmr codeplug. [On line #2 of Analog file.]\n"
+  },
+  "qdmr-channels": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "ddcdd1b63b0ce67783261f12e972d3ae33943a67ab8d3850648aea8b69d1d0ab"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\nWARNING: The qdmr codeplug has 1025 channels, but RadioFoundry holds 1024. Delete 1 in the RadioFoundry editor before writing to the radio.\n"
+  },
+  "qdmr-channels-at-limit": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "c06dc1a0ae6d241e7df8fed9436d3b08b245027976bf9bcdb305d1f0d6ac988b"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\n"
+  },
+  "qdmr-contacts": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "63f387350bf1e6649298b6f703bf48b668b52620960bafc9418118c63a30afa8"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\nWARNING: The qdmr codeplug has 1025 contacts, but RadioFoundry holds 1024. Delete 1 in the RadioFoundry editor before writing to the radio.\nWARNING: Group list 'Z001 TS1' has 1025 talkgroups, but RadioFoundry holds 32 in a group list.\n"
+  },
+  "qdmr-contacts-at-limit": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "218e496f29375b17ec51d4065e4f46b8b18256f666de7eea699529868bdf4951"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\nWARNING: Group list 'Z001 TS1' has 1024 talkgroups, but RadioFoundry holds 32 in a group list.\n"
+  },
+  "qdmr-group-list-size": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "05b497deaaed0e46d3fc9e5d513019ca6280f1a1d44c461a15382e5d9fbdd673"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\nWARNING: Group list 'Z001 TS1' has 33 talkgroups, but RadioFoundry holds 32 in a group list.\n"
+  },
+  "qdmr-group-list-size-at-limit": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "1d51b10a039ff0e2dbba70326482b7089d129426da227514985f6accdf3c10d6"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\n"
+  },
+  "qdmr-group-lists": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "679d1151e49f0f289833d939fb1d4ae3ef8424b0e854104741083ac24cb28a9d"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\nWARNING: The qdmr codeplug has 77 group lists, but RadioFoundry holds 76. Delete 1 in the RadioFoundry editor before writing to the radio.\n"
+  },
+  "qdmr-group-lists-at-limit": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "75792088ac8f4a5ee39a5ef65ae098ff5b479beabb60edafed51576f812019e4"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\n"
+  },
+  "qdmr-unknown-tg-matrix": {
+    "exit": 255,
+    "files": {},
+    "output": "ERROR: Talkgroup 'Nowhere 9' is referenced but not defined in the talkgroup input CSV file\n"
+  },
+  "qdmr-zone-size": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "b554117744d556856a9c33064aded1ef8858df80d17c8a4ddece6bb3cd072cdf"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\nWARNING: Zone 'AZ00' has 81 channels, but RadioFoundry holds 80 in a zone.\n"
+  },
+  "qdmr-zone-size-at-limit": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "343dec23869eb7dc7fff362e34ec1d9f02a1ff5f294ada06b3157099cc0995f9"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\n"
+  },
+  "qdmr-zones": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "58099ef09899175bf214b99af1c1fc87ee455a736680c6711db16454ac6a0c6b"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\nWARNING: The qdmr codeplug has 69 zones, but RadioFoundry holds 68. Delete 1 in the RadioFoundry editor before writing to the radio.\n"
+  },
+  "qdmr-zones-at-limit": {
+    "exit": 0,
+    "files": {
+      "codeplug.yaml": "a9abf3eb29363858965aa55ebf3a63c0ec6abd1f86a54c46b7b7a369ae5e5e72"
+    },
+    "output": "WARNING: The qdmr codeplug doesn't use the digital-others file, so '<in>/others.csv' has been ignored.\n"
+  },
   "short-row-airband": {
     "exit": 255,
     "files": {
