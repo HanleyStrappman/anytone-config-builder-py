@@ -27,6 +27,7 @@ Read the resulting diff before committing it -- that diff is the whole point.
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -57,9 +58,14 @@ def scrub(text, replacements):
     Error messages quote the paths they were given, and usage() prints argv[0],
     so without this the goldens would only ever match on one machine in one
     temporary directory.  Longest first, so a nested path can't be half-replaced.
+    Backslashes in the rest of a replaced path become slashes, so Windows paths
+    match the goldens too.
     """
     for path, placeholder in sorted(replacements.items(), key=lambda kv: -len(kv[0])):
         text = text.replace(path, placeholder)
+    for placeholder in set(replacements.values()):
+        text = re.sub(re.escape(placeholder) + r"[^\s'\"]*",
+                      lambda m: m.group(0).replace("\\", "/"), text)
     return text
 
 
@@ -112,14 +118,14 @@ def load(name):
     if not os.path.exists(path):
         sys.exit(f"no golden file at {path}\n"
                  f"record one with:  python3 {sys.argv[0]} --update")
-    with open(path) as fh:
+    with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
 
 def save(name, data):
     path = os.path.join(GOLDEN, name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=2, sort_keys=True)
         fh.write("\n")
     print(f"recorded {os.path.relpath(path, REPO)}")

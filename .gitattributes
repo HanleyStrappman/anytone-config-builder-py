@@ -1,0 +1,2 @@
+# Goldens are compared byte for byte, so check them out exactly as committed.
+tests/golden/** -text

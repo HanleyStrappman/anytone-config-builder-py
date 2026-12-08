@@ -1,0 +1,55 @@
+#
+# Anytone config builder -- runs the regression tests on Linux and Windows.
+#
+# Copyright (C) 2026 Scott Robinson (AG7T)
+#
+# This program is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later
+# version.  See <https://www.gnu.org/licenses/>.
+#
+# Tests only; nothing is deployed.  Publishing stays in publish-site.yml.
+#
+name: Tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # One step per suite, each run even if an earlier one failed.
+      - name: Output regression
+        run: python tests/test_output_regression.py
+      - name: Error regression
+        if: ${{ !cancelled() }}
+        run: python tests/test_error_regression.py
+      - name: Args regression
+        if: ${{ !cancelled() }}
+        run: python tests/test_args_regression.py
+      - name: Format regression
+        if: ${{ !cancelled() }}
+        run: python tests/test_format_regression.py
+      - name: Web equivalence
+        if: ${{ !cancelled() }}
+        run: python tests/test_web_equivalence.py

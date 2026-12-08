@@ -56,18 +56,18 @@ def copied(source, name):
 
 def copied_with_edit(source, name, old, new):
     def setup(d):
-        text = open(os.path.join(CONFIG, DEFAULTS.format(source))).read()
+        text = open(os.path.join(CONFIG, DEFAULTS.format(source)), encoding="utf-8").read()
         assert old in text, f"pattern not found in format {source}: {old!r}"
-        open(os.path.join(d, DEFAULTS.format(name)), "w").write(text.replace(old, new))
+        open(os.path.join(d, DEFAULTS.format(name)), "w", encoding="utf-8").write(text.replace(old, new))
     return setup
 
 
 def format_file(name, content):
-    return lambda d: open(os.path.join(d, FORMAT.format(name)), "w").write(content)
+    return lambda d: open(os.path.join(d, FORMAT.format(name)), "w", encoding="utf-8").write(content)
 
 
 def raw(filename, content):
-    return lambda d: open(os.path.join(d, filename), "w").write(content)
+    return lambda d: open(os.path.join(d, filename), "w", encoding="utf-8").write(content)
 
 
 def copied_with_bytes(source, name, old, new):
@@ -101,7 +101,7 @@ CASES = [
     # format 0 rather than a format 0 channel row in modern zones and scanlists.
     ("drop-in-with-format-file",
      steps(copied("0", "9"),
-           raw(FORMAT.format("9"), open(os.path.join(CONFIG, FORMAT.format("0"))).read())),
+           raw(FORMAT.format("9"), open(os.path.join(CONFIG, FORMAT.format("0")), encoding="utf-8").read())),
      "9"),
 
     # ---- the packaged formats stay reachable through a --config of one's own ----

@@ -248,9 +248,9 @@ def bom_is_stripped():
 def reports_failure_like_the_command_line():
     """A fatal error has to reach the page as the command line words it."""
     broken = os.path.join(work, "broken-analog.csv")
-    rows = open(os.path.join(REPO, REAL_INPUTS["analog"])).read().splitlines(True)
+    rows = open(os.path.join(REPO, REAL_INPUTS["analog"]), encoding="utf-8").read().splitlines(True)
     rows[1] = rows[1].replace(",High,", ",Massive,")
-    open(broken, "w").write("".join(rows))
+    open(broken, "w", encoding="utf-8").write("".join(rows))
 
     result, web_files = web({"cps_format": "1"}, sources={"analog": broken})
     done, cli_files = cli({"cps_format": "1"})
@@ -292,7 +292,7 @@ def added_format(name, source="4", format_file=None, layout=None):
             fh.write(layout)
     if format_file is not None:
         names.append(f"format-{name}.csv")
-        with open(acb_web.staging_path(names[1]), "w") as fh:
+        with open(acb_web.staging_path(names[1]), "w", encoding="utf-8") as fh:
             fh.write(format_file)
     return json.loads(acb_web.add_format(json.dumps(names)))
 
