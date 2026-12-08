@@ -217,7 +217,7 @@ def add_format(names_json):
 
 def _format_list(found):
     return [{"name": fmt.name, "label": fmt.label, "tested": fmt.tested,
-             "added": fmt.defaults_path.startswith(CONFIG_DIRECTORY + "/")}
+             "added": os.path.dirname(fmt.defaults_path) == CONFIG_DIRECTORY}
             for fmt in found.values()]
 
 

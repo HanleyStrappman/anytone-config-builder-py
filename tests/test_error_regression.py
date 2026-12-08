@@ -39,12 +39,13 @@ def edit(fname, old, new, count=1):
         path = os.path.join(d, fname)
         text = open(path, encoding="utf-8").read()
         assert old in text, f"{fname}: pattern not found: {old!r}"
-        open(path, "w", encoding="utf-8").write(text.replace(old, new, count))
+        open(path, "w", encoding="utf-8", newline="").write(text.replace(old, new, count))
     return mutate
 
 
 def write(fname, content):
-    return lambda d: open(os.path.join(d, fname), "w", encoding="utf-8").write(content)
+    return lambda d: open(os.path.join(d, fname), "w", encoding="utf-8",
+                          newline="").write(content)
 
 
 def rm(fname):
